@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createMockExam,scoreMockExam} from "../src/mock-exam.js";
+const q={id:"q1",classification:"original-practice",prompt:"1+1?",options:["2","3"],correctIndex:0,explanation:"Addition"};
+const exam=createMockExam({id:"fixture",questions:[q],count:1,durationMinutes:1});
+const score=(answers,submittedAt=1000)=>scoreMockExam(exam,{answers,startedAt:0,submittedAt});
+test("scores correct answer",()=>assert.equal(score({q1:0}).percent,100));
+test("scores unanswered as incorrect",()=>assert.equal(score({}).percent,0));
+test("expires late submission",()=>assert.equal(score({q1:0},60001).status,"expired"));
+test("unset pass threshold remains null",()=>assert.equal(score({q1:0}).passed,null));
+test("rejects invalid answer",()=>assert.throws(()=>score({q1:4})));
+test("draft exam is not official or publishable",()=>assert.ok(!exam.officialExamMaterial&&!exam.publicationAllowed));
