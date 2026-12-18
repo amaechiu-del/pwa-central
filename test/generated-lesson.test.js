@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {assembleLessonDraft} from "../src/generated-lesson.js";
+const req={taskType:"deis.lesson.generate",requestId:"fixture",publicationAllowed:false,input:{source:{sha256:"a".repeat(64)},questionCount:1}};
+const q={id:"q1",prompt:"1+1?",options:["2","3"],correctIndex:0,explanation:"One plus one equals two."};
+const result={requestId:"fixture",title:"Addition",objectives:["Add numbers"],explanation:"Combine quantities.",questions:[q]};
+test("assembles original practice draft",()=>assert.equal(assembleLessonDraft(req,result).questions[0].classification,"original-practice"));
+test("rejects wrong request",()=>assert.throws(()=>assembleLessonDraft(req,{...result,requestId:"other"})));
+test("rejects wrong question count",()=>assert.throws(()=>assembleLessonDraft(req,{...result,questions:[]})));
+test("rejects invalid answer index",()=>assert.throws(()=>assembleLessonDraft(req,{...result,questions:[{...q,correctIndex:2}]})));
+test("rejects duplicate options",()=>assert.throws(()=>assembleLessonDraft(req,{...result,questions:[{...q,options:["2","2"]}]})));
+test("ignores model publication claims",()=>assert.equal(assembleLessonDraft(req,{...result,publicationAllowed:true}).publicationAllowed,false));
