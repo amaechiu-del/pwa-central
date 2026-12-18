@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {planBuilderPackets} from "../src/builder-work-packets.js";
+const jobs=[{artifactId:"a",kind:"lesson",dependsOn:[],publicationAllowed:false},{artifactId:"b",kind:"lesson",dependsOn:[],publicationAllowed:false},{artifactId:"c",kind:"pwa",dependsOn:["a"],publicationAllowed:false}];
+const registry={executionEnabled:true,lanes:[{id:"lesson",capabilityVerified:true,assignedExecutor:"fixture-1"},{id:"pwa",capabilityVerified:true,assignedExecutor:"fixture-2"}]};
+const run=(overrides={})=>planBuilderPackets({jobs,registry,revision:"v1",...overrides});
+test("disabled registry blocks allocation",()=>assert.equal(run({registry:{...registry,executionEnabled:false}})[0].status,"waiting-executor"));
+test("limits executor capacity",()=>assert.equal(run()[1].status,"waiting-capacity"));
+test("waits for dependencies",()=>assert.equal(run()[2].status,"waiting-dependencies"));
+test("independent ready lanes can run in parallel",()=>assert.equal(run({completedIds:["a"]}).filter(p=>p.status==="ready").length,2));
+test("excludes active jobs",()=>assert.ok(!run({activeIds:["a"]}).some(p=>p.artifactId==="a")));
+test("never authorizes publication",()=>assert.ok(run().every(p=>p.publicationAllowed===false)));
