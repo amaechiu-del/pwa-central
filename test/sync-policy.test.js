@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {enqueueProgress,applySyncResult} from "../src/sync-policy.js";
+const entry=enqueueProgress({partition:{appId:"school",tenantId:"a",accountId:"b"},progress:{lessonId:"math",completed:true,revision:1,updatedAt:100},operationId:"operation-123456789",now:100});
+const result=(httpStatus,extra={})=>applySyncResult(entry,{httpStatus,now:100,...extra});
+test("requires matching acknowledgment",()=>assert.equal(result(200).status,"review-required"));
+test("accepts matching acknowledgment",()=>assert.equal(result(200,{acknowledgedOperationId:entry.operationId}).status,"acknowledged"));
+test("stops on authorization failure",()=>assert.equal(result(401).status,"authorization-required"));
+test("flags conflict",()=>assert.equal(result(409).status,"review-required"));
+test("backs off transient failure",()=>assert.equal(result(503).nextAttemptAt,1100));
+test("bounds retries",()=>assert.equal(applySyncResult({...entry,attempts:5},{httpStatus:503,now:100}).status,"retry-exhausted"));
