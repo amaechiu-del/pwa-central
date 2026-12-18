@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {planInstructionUpdate} from "../src/instruction-updater.js";
+const a={sourceId:"DEIS",version:"1",status:"approved",approvedBy:"fixture",approvedAt:"2026-12-18",items:[{id:"lesson",count:25}]};
+const b={...a,version:"2",items:[{id:"lesson",count:50}]};
+const deps=[{artifactId:"math",sourceItemIds:["lesson"]},{artifactId:"other",sourceItemIds:["exam"]}];
+test("targets affected content only",()=>assert.deepEqual(planInstructionUpdate(a,b,deps).jobs.map(j=>j.artifactId),["math"]));
+test("rejects unapproved revision",()=>assert.throws(()=>planInstructionUpdate(a,{...b,status:"draft"},deps)));
+test("rejects changed content without version change",()=>assert.throws(()=>planInstructionUpdate(a,{...b,version:"1"},deps)));
+test("unchanged instructions queue nothing",()=>assert.equal(planInstructionUpdate(a,a,deps).jobs.length,0));
+test("regeneration never authorizes publication",()=>assert.equal(planInstructionUpdate(a,b,deps).jobs[0].publicationAllowed,false));
