@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createGenerationRequest} from "../src/generation-request.js";
+const packet={status:"ready",publicationAllowed:false,artifactId:"math",revision:"2",kind:"lesson"};
+const syllabus={status:"draft",items:[{id:"fractions"}],source:{sha256:"a".repeat(64)}};
+const input={packet,syllabus,instructionVersion:"1"};
+test("creates lesson request",()=>assert.equal(createGenerationRequest(input).taskType,"deis.lesson.generate"));
+test("preserves source",()=>assert.deepEqual(createGenerationRequest(input).input.source,syllabus.source));
+test("instruction change changes request identity",()=>assert.notEqual(createGenerationRequest(input).requestId,createGenerationRequest({...input,instructionVersion:"2"}).requestId));
+test("rejects waiting packet",()=>assert.throws(()=>createGenerationRequest({...input,packet:{...packet,status:"waiting-executor"}})));
+test("blocks publication",()=>assert.equal(createGenerationRequest(input).publicationAllowed,false));
