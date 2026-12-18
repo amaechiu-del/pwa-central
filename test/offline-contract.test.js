@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {partitionKey,createProgressRecord,reconcileProgress} from "../src/offline-contract.js";
+const partition={appId:"school",tenantId:"school-a",accountId:"student-a"};
+const record=createProgressRecord({partition,lessonId:"math-1",completed:true,revision:1,updatedAt:100});
+test("separates tenants",()=>assert.notEqual(partitionKey(partition),partitionKey({...partition,tenantId:"school-b"})));
+test("rejects missing identity",()=>assert.throws(()=>partitionKey({...partition,accountId:""})));
+test("marks local progress only",()=>assert.equal(record.status,"local-only"));
+test("rejects cross-tenant reconciliation",()=>assert.throws(()=>reconcileProgress(record,{...record,partition:"other"})));
+test("requires review for conflicts",()=>assert.equal(reconcileProgress(record,{...record,completed:false}).status,"review-required"));
+test("recognizes matching revision and progress",()=>assert.equal(reconcileProgress(record,{...record}).status,"equal"));
