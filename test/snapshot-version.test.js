@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {compareSnapshots,extractDraft} from "../src/snapshot-version.js";
+const s={sourceId:"fixture",sha256:"a".repeat(64)};
+test("initial snapshot",()=>assert.equal(compareSnapshots(null,s).status,"initial"));
+test("identical bytes",()=>assert.equal(compareSnapshots(s,s).status,"unchanged"));
+test("changed bytes do not establish semantic change",()=>{const r=compareSnapshots(s,{...s,sha256:"b".repeat(64)});assert.equal(r.status,"changed");assert.equal(r.semanticChange,null);});
+test("rejects cross-source comparison",()=>assert.throws(()=>compareSnapshots(s,{...s,sourceId:"other"})));
+const bytes=new TextEncoder().encode('{"topics":[]}');
+const metadata={...s,byteLength:bytes.length,mediaType:"application/json"};
+test("extracts JSON as draft",()=>{const r=extractDraft({metadata,bytes});assert.deepEqual(r.content,{topics:[]});assert.equal(r.publicationAllowed,false);});
+test("requires dedicated PDF extractor",()=>assert.equal(extractDraft({metadata:{...metadata,mediaType:"application/pdf"},bytes}).status,"extractor-required"));
