@@ -14,7 +14,7 @@ export function planBuilderPackets({jobs,registry,completedIds=[],activeIds=[],r
  else if(!registry.executionEnabled||!lane?.capabilityVerified||typeof lane.assignedExecutor!=="string"||!lane.assignedExecutor.trim())status="waiting-executor";
  else if(used.has(lane.assignedExecutor))status="waiting-capacity";
  else used.add(lane.assignedExecutor);
- packets.push({packetId:JSON.stringify([revision,j.artifactId]),artifactId:j.artifactId,revision,laneId,executor:status==="ready"?lane.assignedExecutor:null,status,dependsOn:[...j.dependsOn],reviewRequired:true,publicationAllowed:false});
+ packets.push({packetId:JSON.stringify([revision,j.artifactId]),artifactId:j.artifactId,kind:j.kind,revision,laneId,executor:status==="ready"?lane.assignedExecutor:null,status,dependsOn:[...j.dependsOn],reviewRequired:true,publicationAllowed:false});
  }
  return packets;
 }
