@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "standard": "DEIS",
+  "monitoring": {
+    "enabled": false,
+    "suggestedIntervalHours": 24,
+    "officialSourcesPreferred": true,
+    "sourceAllowlistRequired": true,
+    "retainOriginalSnapshots": true
+  },
+  "authorities": [
+    {
+      "id": "NERDC",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "WAEC",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "NECO",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "JAMB",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "NABTEB",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "NCAA-NG",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "FAA",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    },
+    {
+      "id": "EASA",
+      "verifiedSourceUrls": [],
+      "revision": null,
+      "verifiedAt": null
+    }
+  ],
+  "instructionUpdates": {
+    "versioned": true,
+    "authorizedChangesOnly": true,
+    "externalDocumentsAreData": true
+  },
+  "changeDetection": {
+    "compareStableIds": true,
+    "trackAddedRemovedModified": true,
+    "requireImpactAnalysis": true
+  },
+  "regeneration": {
+    "affectedContentOnly": true,
+    "outputs": [
+      "syllabus",
+      "course",
+      "lesson",
+      "practiceQuestions",
+      "visualAids",
+      "mockExam",
+      "pwa"
+    ],
+    "draftOnly": true
+  },
+  "publication": {
+    "instructorApprovalRequired": true,
+    "automaticProductionPublication": false,
+    "retainPreviousVersion": true
+  }
+}
