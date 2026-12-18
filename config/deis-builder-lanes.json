@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "standard": "DMAS",
+  "executionEnabled": false,
+  "lanes": [
+    {
+      "id": "source",
+      "scope": "source discovery and retrieval",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "normalize",
+      "scope": "curriculum normalization",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "syllabus",
+      "scope": "syllabus generation",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "lesson",
+      "scope": "course and lesson generation",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "assessment",
+      "scope": "question and examination generation",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "visual",
+      "scope": "visual and simulation generation",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "pwa",
+      "scope": "PWA packaging",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "review",
+      "scope": "academic review",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    },
+    {
+      "id": "test",
+      "scope": "security and acceptance",
+      "capabilityVerified": false,
+      "assignedExecutor": null
+    }
+  ],
+  "productionPublicationAllowed": false
+}
