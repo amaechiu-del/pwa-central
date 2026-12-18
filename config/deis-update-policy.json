@@ -6,7 +6,9 @@
     "suggestedIntervalHours": 24,
     "officialSourcesPreferred": true,
     "sourceAllowlistRequired": true,
-    "retainOriginalSnapshots": true
+    "retainOriginalSnapshots": true,
+    "checkIntervalHours": 24,
+    "officialSourceVerificationRequired": true
   },
   "authorities": [
     {
@@ -84,6 +86,13 @@
   "publication": {
     "instructorApprovalRequired": true,
     "automaticProductionPublication": false,
-    "retainPreviousVersion": true
-  }
+    "retainPreviousVersion": true,
+    "instructorReviewRequired": true,
+    "automaticPublication": false
+  },
+  "regions": [
+    "Nigeria",
+    "West Africa",
+    "International Aviation"
+  ]
 }
