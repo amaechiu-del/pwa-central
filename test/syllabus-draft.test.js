@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createSyllabusDraft} from "../src/syllabus-draft.js";
+const e={status:"extracted",source:{sourceId:"fixture",sha256:"a".repeat(64)},content:{topics:[{id:"fra",title:"Fractions",objectives:["Compare fractions"]}]}};
+const o={authorityId:"NERDC",country:"NG",qualification:"JSS1",subject:"Mathematics",version:"1"};
+test("preserves stable topic identity",()=>assert.equal(createSyllabusDraft(e,o).items[0].id,"fra"));
+test("preserves provenance",()=>assert.deepEqual(createSyllabusDraft(e,o).source,e.source));
+test("leaves official requirements unset",()=>assert.equal(createSyllabusDraft(e,o).items[0].officialRequirements,null));
+test("blocks publication",()=>assert.equal(createSyllabusDraft(e,o).publicationAllowed,false));
+test("rejects duplicate topics",()=>assert.throws(()=>createSyllabusDraft({...e,content:{topics:[...e.content.topics,...e.content.topics]}},o)));
+test("rejects unstructured source",()=>assert.throws(()=>createSyllabusDraft({...e,content:"text"},o)));
