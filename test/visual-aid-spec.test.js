@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createVisualAidSpec,fractionModel} from "../src/visual-aid-spec.js";
+const input={lesson:{artifactId:"fractions",publicationAllowed:false,source:{sha256:"a".repeat(64)},objectives:["Compare fractions"]},id:"visual-1",type:"diagram",objective:"Compare fractions",description:"Equal parts",altText:"Three of eight parts shaded"};
+test("preserves source and review gate",()=>{const r=createVisualAidSpec(input);assert.deepEqual(r.source,input.lesson.source);assert.equal(r.publicationAllowed,false);});
+test("requires accessible description",()=>assert.throws(()=>createVisualAidSpec({...input,altText:""})));
+test("rejects unrelated objective",()=>assert.throws(()=>createVisualAidSpec({...input,objective:"Other"})));
+test("rejects executable parameter values",()=>assert.throws(()=>createVisualAidSpec({...input,parameters:{run:()=>1}})));
+test("fraction model shades exact count",()=>assert.equal(fractionModel(3,8).segments.filter(s=>s.shaded).length,3));
+test("rejects zero denominator",()=>assert.throws(()=>fractionModel(1,0)));
