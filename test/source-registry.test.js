@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {selectVerifiedSources,assertSourceRequest} from "../src/source-registry.js";
+const policy={standard:"DEIS",regions:["Nigeria"],authorities:[{id:"NERDC"}]};
+const source={id:"fixture",region:"Nigeria",authorityId:"NERDC",status:"verified",verifiedBy:"fixture-reviewer",verifiedAt:"2026-12-18",url:"https://example.org/curriculum.pdf"};
+test("selects verified fixture",()=>assert.equal(selectVerifiedSources(policy,[source]).length,1));
+test("excludes pending sources",()=>assert.equal(selectVerifiedSources(policy,[{...source,status:"pending"}]).length,0));
+test("requires reviewer",()=>assert.throws(()=>selectVerifiedSources(policy,[{...source,verifiedBy:null}])));
+test("rejects insecure URL",()=>assert.throws(()=>selectVerifiedSources(policy,[{...source,url:"http://example.org"}])));
+test("blocks unlisted request",()=>assert.throws(()=>assertSourceRequest(source,"https://example.org/other")));
+test("disables redirects",()=>assert.equal(assertSourceRequest(source,source.url).redirect,"error"));
