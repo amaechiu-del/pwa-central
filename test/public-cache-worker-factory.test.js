@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {Script} from "node:vm";
+import {createPublicCacheWorker} from "../src/public-cache-worker-factory.js";
+const config={appId:"school",version:"v1",assets:["/assets/app.12345678.js"]};
+test("generates parseable worker",()=>assert.doesNotThrow(()=>new Script(createPublicCacheWorker(config))));
+test("rejects private API paths",()=>assert.throws(()=>createPublicCacheWorker({...config,assets:["/api/data.12345678.js"]})));
+test("rejects external URLs",()=>assert.throws(()=>createPublicCacheWorker({...config,assets:["https://example.com/a.12345678.js"]})));
+test("rejects unversioned assets",()=>assert.throws(()=>createPublicCacheWorker({...config,assets:["/app.js"]})));
+test("rejects cache identity injection",()=>assert.throws(()=>createPublicCacheWorker({...config,appId:"bad:name"})));
