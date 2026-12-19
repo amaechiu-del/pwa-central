@@ -21,6 +21,9 @@ export async function createVerifiedOfflineCourse(course,options,{publicAssetsAp
  const bankInventory=await createReleaseInventory(p,cryptoProvider);
  p.files["practice.js"]='import {mountRecoverablePractice} from "./recoverable-practice-ui.js";\nconst form=document.querySelector("#practice"),result=document.querySelector("#result");try{const response=await fetch("./questions.json");if(!response.ok)throw Error("Unavailable");const questions=await response.json();await mountRecoverablePractice({form,result,questions,partition:{appId:"course-preview",tenantId:"local-demo",accountId:'+JSON.stringify(course.moduleId)+'},attemptId:'+JSON.stringify(bankInventory.releaseId)+',durationSeconds:'+practiceDurationSeconds+'});}catch{result.textContent="Practice recovery unavailable."; }';
  }
+ for(const name of ["course-search.js","course-search-ui.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
+ p.files["search-init.js"]='import {mountCourseSearch} from "./course-search-ui.js";try{const response=await fetch("./course.json");if(!response.ok)throw Error("Unavailable");mountCourseSearch({course:await response.json()});}catch{const p=document.createElement("p");p.textContent="Lesson search unavailable.";document.querySelector("main").prepend(p);}';
+ p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="search-init.js"></script></head>');
  const assets=await createReleaseInventory(p,cryptoProvider);
  p.files["service-worker.js"]=`const entries=${JSON.stringify(assets.entries)};const scope=self.registration.scope;const cacheName="domislink-course:"+scope+":"+${JSON.stringify(assets.releaseId)};
  const urls=new Map(entries.map(e=>[new URL(e.path,scope).href,e]));
