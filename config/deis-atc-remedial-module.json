@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "standard": "DEIS",
+  "moduleId": "ATC-RMT-001",
+  "version": "1.0.0",
+  "trainingOnly": true,
+  "officialResult": false,
+  "officialAlignmentVerified": false,
+  "officialRequirements": null,
+  "verifiedSources": [],
+  "targetPercent": 85,
+  "reviewRequired": true,
+  "publicationAllowed": false,
+  "competencies": [
+    {
+      "id": "ATC-COM",
+      "title": "Communication",
+      "observedPercent": 75,
+      "lessons": [
+        {
+          "id": "COM-01",
+          "title": "Radiotelephony fundamentals",
+          "durationMinutes": 30
+        },
+        {
+          "id": "COM-02",
+          "title": "Standard phraseology and clarity",
+          "durationMinutes": 40
+        },
+        {
+          "id": "COM-03",
+          "title": "Readback and hearback",
+          "durationMinutes": 40
+        },
+        {
+          "id": "COM-04",
+          "title": "Communication error management",
+          "durationMinutes": 30
+        },
+        {
+          "id": "COM-05",
+          "title": "Controller coordination",
+          "durationMinutes": 40
+        }
+      ]
+    },
+    {
+      "id": "ATC-FPM",
+      "title": "Flight progress management",
+      "observedPercent": 80,
+      "lessons": [
+        {
+          "id": "FPM-01",
+          "title": "Electronic flight progress strips",
+          "durationMinutes": 40
+        },
+        {
+          "id": "FPM-02",
+          "title": "Flight data accuracy",
+          "durationMinutes": 30
+        },
+        {
+          "id": "FPM-03",
+          "title": "Flight progress monitoring",
+          "durationMinutes": 40
+        },
+        {
+          "id": "FPM-04",
+          "title": "Coordination and transfer records",
+          "durationMinutes": 40
+        },
+        {
+          "id": "FPM-05",
+          "title": "Integrated traffic management exercises",
+          "durationMinutes": 60
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "questionCount": 20,
+    "questionsPerCompetency": 10,
+    "durationMinutes": 25,
+    "officialPassMark": null,
+    "originalQuestionsOnly": true
+  },
+  "generationRequests": [
+    {
+      "taskType": "deis.lesson.generate",
+      "status": "queued",
+      "providerExecutionAuthorized": false,
+      "publicationAllowed": false
+    },
+    {
+      "taskType": "deis.simulation.generate",
+      "status": "queued",
+      "providerExecutionAuthorized": false,
+      "publicationAllowed": false
+    },
+    {
+      "taskType": "deis.mockExam.generate",
+      "status": "queued",
+      "providerExecutionAuthorized": false,
+      "publicationAllowed": false
+    },
+    {
+      "taskType": "deis.voice.generate",
+      "status": "queued",
+      "providerExecutionAuthorized": false,
+      "publicationAllowed": false
+    },
+    {
+      "taskType": "deis.pwa.generate",
+      "status": "queued",
+      "providerExecutionAuthorized": false,
+      "publicationAllowed": false
+    }
+  ],
+  "source": "user-supplied-training-assessment"
+}
