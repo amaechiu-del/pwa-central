@@ -1,0 +1,19 @@
+import {recoverPracticeSession} from "./practice-recovery.js";
+export async function mountRecoverablePractice({form,result,questions,partition,attemptId,durationSeconds}){
+ const session=await recoverPracticeSession({partition,attemptId,questions,durationSeconds});
+ const status=document.createElement("p");status.setAttribute("role","status");form.prepend(status);
+ const fields=new Map();let interval,queue=Promise.resolve();
+ function render(a){
+ const submitted=a.status==="submitted";
+ for(const q of questions){const field=fields.get(q.id);const answer=a.answers.find(x=>x.questionId===q.id);for(const input of field.querySelectorAll("input")){input.checked=answer?.optionIndex===Number(input.value);input.disabled=submitted;}}
+ button.disabled=submitted;
+ status.textContent=submitted?"Practice submitted ("+a.submissionReason+")":"Time remaining: "+Math.max(0,Math.ceil((a.deadline-a.lastObservedAt)/1000))+" seconds";
+ if(submitted){clearInterval(interval);result.replaceChildren();let score=0;for(const q of questions){const correct=a.answers.find(x=>x.questionId===q.id)?.optionIndex===q.correctIndex;if(correct)score++;const p=document.createElement("p");p.textContent=(correct?"Correct: ":"Review: ")+q.explanation;result.append(p);}const strong=document.createElement("strong");strong.textContent=score+" / "+questions.length;result.prepend(strong);}
+ }
+ function run(work){queue=queue.then(async()=>render(await work())).catch(()=>{clearInterval(interval);status.textContent="Examination storage unavailable. Reload to recover.";for(const input of form.querySelectorAll("input,button"))input.disabled=true;});}
+ for(const q of questions){const field=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=q.prompt;field.append(legend);fields.set(q.id,field);q.options.forEach((option,i)=>{const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name=q.id;input.value=String(i);input.addEventListener("change",()=>run(()=>session.answer(q.id,i)));label.append(input,option);field.append(label,document.createElement("br"));});form.append(field);}
+ const button=document.createElement("button");button.type="submit";button.textContent="Score practice";form.append(button);
+ form.addEventListener("submit",e=>{e.preventDefault();run(()=>session.submit());});
+ render(session.attempt);if(session.attempt.status==="active")interval=setInterval(()=>run(()=>session.refresh()),1000);
+ return session;
+}
