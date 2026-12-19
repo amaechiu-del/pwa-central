@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {Script} from "node:vm";
+import {webcrypto} from "node:crypto";
+import {readFileSync} from "node:fs";
+import {createVerifiedOfflineCourse} from "../src/verified-offline-course.js";
+import {verifyReleaseInventory} from "../src/course-release.js";
+const c=JSON.parse(readFileSync(new URL("../content/atc-remedial-draft.json",import.meta.url),"utf8"));
+const o={origin:"https://example.com",name:"Training"};
+test("approval required",async()=>assert.rejects(createVerifiedOfflineCourse(c,o)));
+test("combined package includes verified icon assets and worker",async()=>{const p=await createVerifiedOfflineCourse(c,o,{publicAssetsApproved:true,cryptoProvider:webcrypto});new Script(p.files["service-worker.js"]);assert.ok(p.offlineAssetInventory.entries.some(e=>e.path==="icons/512.png"));assert.equal(await verifyReleaseInventory(p,p.inventory,webcrypto),true);assert.equal(p.publicationAllowed,false);});
