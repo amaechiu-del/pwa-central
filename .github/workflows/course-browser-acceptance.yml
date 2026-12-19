@@ -8,6 +8,12 @@ permissions:
 jobs:
   chromium:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        recoverable: ['0', '1']
+    env:
+      DOMISLINK_RECOVERABLE_PRACTICE: ${{ matrix.recoverable }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -29,4 +35,8 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8788/ >/dev/null
-          node scripts/browser-course-acceptance.mjs
+          if [ "$DOMISLINK_RECOVERABLE_PRACTICE" = "1" ]; then
+            node scripts/browser-recovery-acceptance.mjs
+          else
+            node scripts/browser-course-acceptance.mjs
+          fi
