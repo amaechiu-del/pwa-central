@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createTrainingStrip,advanceTrainingStrip,scoreTrainingRubric} from "../src/atc-training-record.js";
+const strip=()=>createTrainingStrip({id:"sim1",callsign:"TRN101",departure:"ZZZA",destination:"ZZZB",level:80});
+test("training strip starts planned",()=>assert.equal(strip().status,"planned"));
+test("valid transition increments revision",()=>assert.equal(advanceTrainingStrip(strip(),{expectedRevision:0,status:"active"}).revision,1));
+test("stale revision rejected",()=>assert.throws(()=>advanceTrainingStrip(strip(),{expectedRevision:1,status:"active"})));
+test("skipped lifecycle rejected",()=>assert.throws(()=>advanceTrainingStrip(strip(),{expectedRevision:0,status:"completed"})));
+test("weighted rubric",()=>assert.equal(scoreTrainingRubric([{id:"a",earned:3,maximum:4},{id:"b",earned:1,maximum:4}]).percent,50));
+test("excess score rejected",()=>assert.throws(()=>scoreTrainingRubric([{id:"a",earned:5,maximum:4}])));
