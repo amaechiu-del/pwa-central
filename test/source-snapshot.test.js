@@ -10,3 +10,9 @@ test("rejects oversized body",async()=>assert.rejects(retrieveSnapshot({...optio
 test("rejects unknown source",async()=>assert.rejects(retrieveSnapshot({...options,sourceId:"unknown"}),/Verified source/));
 test("rejects unsupported media",async()=>assert.rejects(retrieveSnapshot({...options,fetcher:async()=>new Response("abc",{headers:{"content-type":"image/png"}})}),/media type/));
 test("keeps snapshots review-only",async()=>assert.equal((await retrieveSnapshot(options)).metadata.publicationAllowed,false));
+test("accepts exact CSV and Office media types with draft provenance",async()=>{
+ for(const type of ["text/csv","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]){
+   const r=await retrieveSnapshot({...options,fetcher:async()=>new Response("fixture",{headers:{"content-type":type}})});
+   assert.equal(r.metadata.mediaType,type);assert.equal(r.metadata.publicationAllowed,false);
+ }
+});

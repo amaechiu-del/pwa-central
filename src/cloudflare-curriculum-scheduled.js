@@ -1,7 +1,7 @@
 import {runScheduledCurriculumCheck} from "./curriculum-schedule.js";
 import {createCurriculumSnapshotStore} from "./curriculum-snapshot-store.js";
 // Host supplies trusted configuration and durable lease. No routes or triggers are provisioned.
-export function createCurriculumScheduledHandler({loadPolicy,loadRegistry,createLease,fetcher=globalThis.fetch}){
+export function createCurriculumScheduledHandler({loadPolicy,loadRegistry,createLease,fetcher=globalThis.fetch,createRevisionProcessor=null,createInstructionCheck=null}){
  if([loadPolicy,loadRegistry,createLease].some(fn=>typeof fn!=="function"))throw Error("Trusted adapters required");
  return async function scheduled(controller,env,ctx){
  const task=(async()=>{
@@ -11,7 +11,9 @@ export function createCurriculumScheduledHandler({loadPolicy,loadRegistry,create
  const registry=await loadRegistry(env);
  const lease=await createLease(env);
  const store=createCurriculumSnapshotStore(env.DEIS_SNAPSHOTS);
- return runScheduledCurriculumCheck({policy,registry,lease,store,fetcher,now:new Date(controller.scheduledTime)});
+ const revisionProcessor=createRevisionProcessor?await createRevisionProcessor({env,store,policy,registry}):null;
+ const checkInstructions=createInstructionCheck?await createInstructionCheck({env,policy}):null;
+ return runScheduledCurriculumCheck({policy,registry,lease,store,fetcher,revisionProcessor,checkInstructions,now:new Date(controller.scheduledTime)});
  })();
  ctx.waitUntil(task);
  return task;
