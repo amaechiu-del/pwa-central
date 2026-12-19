@@ -40,3 +40,6 @@ jobs:
           else
             node scripts/browser-course-acceptance.mjs
           fi
+      - name: Visual lab browser acceptance
+        if: matrix.recoverable == '0'
+        run: node scripts/browser-visual-lab-acceptance.mjs

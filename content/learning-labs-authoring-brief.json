@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "deis-original-virtual-lab-brief",
+  "sourceType": "original-authoring-brief",
+  "officialAuthority": null,
+  "officialRequirements": null,
+  "officialSourceUrl": null,
+  "authorityVerified": false,
+  "reviewRequired": true,
+  "publicationAllowed": false,
+  "labs": [
+    {"id":"motion-lab","modelId":"uniform-motion","objective":"Explore displacement under constant acceleration.","description":"Change velocity, acceleration and time. Trace how displacement changes over time.","altText":"Displacement versus time curve with a moving sample marker."},
+    {"id":"ball-lab","modelId":"projectile","objective":"Observe an idealized ball trajectory.","description":"Vary initial speed and launch angle in a frictionless classroom model.","altText":"Parabolic ball trajectory with a movable position marker."},
+    {"id":"resistor-lab","modelId":"ohm-law","objective":"Relate model voltage, resistance and current.","description":"Change the two mathematical parameters and observe calculated current and power.","altText":"Symbolic ideal resistor with calculated quantities."},
+    {"id":"wave-lab","modelId":"wave","objective":"Explore the relationship between frequency, speed and wavelength.","description":"Change the wave parameters and follow the displacement along one cycle.","altText":"Sinusoidal wave plotted against position."},
+    {"id":"optics-lab","modelId":"refraction","objective":"Compare idealized refraction and total internal reflection.","description":"Vary the incident angle and refractive indices, observing the ray relative to the normal.","altText":"Two media separated by a boundary with incident and transmitted or reflected rays."},
+    {"id":"genetics-lab","modelId":"genetics","objective":"Model genotype probabilities for a single-locus cross.","description":"Choose hypothetical parental genotypes; compare the four combinations and their probabilities.","altText":"Two-by-two Punnett square with hypothetical allele combinations."},
+    {"id":"progress-sim","modelId":"flight-progress","objective":"Compare expected positions of fictional flights at different simulated times.","description":"Change elapsed time and observe two fictional target positions. This does not assess operational separation or provide instructions for real flights.","altText":"Synthetic position diagram with two fictional targets and north/east reference axes."}
+  ]
+}

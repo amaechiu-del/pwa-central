@@ -142,3 +142,27 @@ sqlTest("real educational executor completes lesson then mock with scoped draft 
   assert.ok(drafts.some(d=>d.kind==="lesson"&&d.workedExamples.length===6));
   assert.ok(drafts.some(d=>d.kind==="mockExam"&&d.officialPassMark===null));
 });
+
+import {createVisualBuilderExecutor} from "../src/learning-visual-draft.js";
+sqlTest("visual lane consumes completed scoped lesson and stores generated diagram",async t=>{
+ const f=fixture(t);
+ const sourceId="math-visual",targetVersion="2";
+ const plan=createCurriculumRegeneration({previous:{sourceId,version:"1",items:[{id:"topic",title:"Old"}]},
+  current:{sourceId,version:targetVersion,items:[{id:"topic",title:"Fractions"}]},
+  artifacts:[{id:"lesson",kind:"lesson",dependsOn:["topic"]},{id:"visual",kind:"visualAids",dependsOn:["lesson"]}]});
+ await createRegenerationQueue(f.db).enqueue(plan);
+ const lesson={artifactId:"lesson",revision:targetVersion,source:{sourceId,sha256:"a".repeat(64)},
+  objectives:["Compare fractions"],reviewStatus:"pending",publicationAllowed:false};
+ const visual=createVisualBuilderExecutor({loadVisualRequest:async()=>({lesson,visuals:[{
+  id:"bars",modelId:"equivalent-fractions",objective:"Compare fractions",description:"Equivalent bars",altText:"Equal shaded lengths"
+ }]})});
+ const cfg={...config,lanes:config.lanes.map(l=>l.id==="visual"?{...l,capabilityVerified:true,assignedExecutor:"builder"}:l)};
+ const registrations=[{...register()[0],executors:new Map([["lesson",async()=>lesson],["visualAids",visual]])}];
+ const run=()=>runBuilderTick({db:f.db,config:cfg,registrations,sourceId,targetVersion,authorize:async()=>true,clock:f.clock});
+ assert.equal((await run()).results[0].jobId,plan.jobs[0].jobId);
+ assert.equal((await run()).results[0].status,"completed");
+ const rows=f.sqlite.prepare("SELECT result_json FROM deis_builder_results").all().map(r=>JSON.parse(r.result_json));
+ const draft=rows.find(r=>r.artifactId==="visual");
+ assert.equal(draft.aids[0].modelId,"equivalent-fractions");assert.match(draft.aids[0].svg,/<svg/);
+ assert.equal(draft.publicationAllowed,false);
+});

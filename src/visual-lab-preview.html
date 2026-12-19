@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DomisLink Learning Lab</title>
+<link rel="stylesheet" href="./lab.css">
+<script type="module" src="./visual-lab-ui.js"></script>
+</head>
+<body>
+<header><div class="brand">DomisLink <span>Learning Lab</span></div><p>Instructor-review preview</p></header>
+<main>
+  <aside class="selector"><label for="lab-picker">Choose a learning activity</label><select id="lab-picker" disabled></select><p id="load-status" role="status">Loading activities…</p></aside>
+  <section id="activity" hidden aria-labelledby="lab-title">
+    <div class="intro"><h1 id="lab-title"></h1><p id="lab-description"></p><p id="lab-objective" class="objective"></p></div>
+    <div class="workspace">
+      <section class="diagram-card" aria-label="Model visualization">
+        <div id="graphic" class="graphic"></div>
+        <div id="animation" class="animation" hidden>
+          <button id="play" type="button">Play</button>
+          <label for="progress">Model progress</label><input id="progress" type="range" min="0" max="100" value="100">
+        </div>
+        <p id="model-assumptions" class="assumptions"></p>
+        <a id="initial-diagram" download>Download initial diagram (SVG)</a>
+      </section>
+      <section class="control-card" aria-label="Model controls and results">
+        <div class="control-header"><h2>Parameters</h2><button id="reset" type="button">Reset</button></div>
+        <div id="controls"></div>
+        <p id="model-error" role="alert" hidden></p>
+        <h2>Results</h2><dl id="results" aria-live="polite"></dl>
+      </section>
+    </div>
+  </section>
+</main>
+<footer>Original educational drafts. Not an official examination, laboratory safety guide, or operational aviation tool.</footer>
+</body>
+</html>
