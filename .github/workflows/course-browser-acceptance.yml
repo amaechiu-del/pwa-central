@@ -1,0 +1,32 @@
+name: Course browser acceptance
+on:
+  push:
+    branches: [feature/dpas-manifest-factory]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/build-offline-course.mjs --approved-public-assets https://example.invalid
+      - name: Browser acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          node src/course-preview-server.mjs > preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8788/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8788/ >/dev/null
+          node scripts/browser-course-acceptance.mjs
