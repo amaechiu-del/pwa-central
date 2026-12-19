@@ -1,7 +1,8 @@
+import {selectPracticeQuestions} from "./question-selection.js";
 import {readFile} from "node:fs/promises";
 import {createCompleteCoursePackage} from "./complete-course-package.js";
 import {createReleaseInventory} from "./course-release.js";
-export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500}={}){
+export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
  if(publicAssetsApproved!==true)throw Error("Explicit public asset approval required");
  const p=await createCompleteCoursePackage(course,options,cryptoProvider);
  p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="offline.js"></script></head>');
@@ -12,6 +13,9 @@ export async function createVerifiedOfflineCourse(course,options,{publicAssetsAp
  if(!Number.isSafeInteger(practiceDurationSeconds)||practiceDurationSeconds<1||practiceDurationSeconds>86400)throw Error("Invalid practice duration");
  p.files["exam-clock.js"]=await readFile(new URL("exam-clock.js",import.meta.url),"utf8");
  p.files["practice.js"]='import {createExamClock} from "./exam-clock.js";\n'+p.files["practice.js"].replace('form.append(button);','form.append(button);const timer=document.createElement("p");timer.setAttribute("aria-label","Practice time remaining");form.prepend(timer);const clock=createExamClock({durationSeconds:'+practiceDurationSeconds+',onExpire:()=>form.requestSubmit()});let interval;const update=()=>{const s=clock.tick();timer.textContent="Time remaining: "+Math.floor(s.remainingSeconds/60)+":"+String(s.remainingSeconds%60).padStart(2,"0");};interval=setInterval(update,250);update();form.addEventListener("submit",()=>{clock.finish();clearInterval(interval);},{once:true});').replace('result.prepend(score);','result.prepend(score);for(const input of form.querySelectorAll("input,button"))input.disabled=true;');
+ if(typeof randomizeQuestions!=="boolean")throw Error("Invalid randomization setting");
+ if(randomizeQuestions){p.files["questions.json"]=JSON.stringify(selectPracticeQuestions(JSON.parse(p.files["questions.json"]),{count:practiceQuestionCount}),null,2);}
+ else if(practiceQuestionCount!==course.questions.length)throw Error("Question count selection requires randomization");
  const assets=await createReleaseInventory(p,cryptoProvider);
  p.files["service-worker.js"]=`const entries=${JSON.stringify(assets.entries)};const scope=self.registration.scope;const cacheName="domislink-course:"+scope+":"+${JSON.stringify(assets.releaseId)};
  const urls=new Map(entries.map(e=>[new URL(e.path,scope).href,e]));
