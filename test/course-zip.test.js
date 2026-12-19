@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {webcrypto} from "node:crypto";
+import {mkdtemp,writeFile,rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {execFileSync} from "node:child_process";
+import {createReleaseInventory} from "../src/course-release.js";
+import {createCourseZip} from "../src/course-zip.js";
+test("ZIP independently extracts and validates release files",async()=>{const pkg={publicationAllowed:false,files:{"index.html":"hello","icons/a.png":new Uint8Array([1,2,3])}};pkg.inventory=await createReleaseInventory(pkg,webcrypto);const zip=await createCourseZip(pkg,webcrypto);assert.deepEqual(zip,await createCourseZip(pkg,webcrypto));const dir=await mkdtemp(join(tmpdir(),"course-zip-"));try{const path=join(dir,"course.zip");await writeFile(path,zip);execFileSync("python3",["-c","import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert z.read('index.html') == b'hello'; assert z.read('icons/a.png') == bytes([1,2,3]); assert 'release-inventory.json' in z.namelist()",path]);}finally{await rm(dir,{recursive:true,force:true});}});
