@@ -1,3 +1,4 @@
+import {readFile} from "node:fs/promises";
 import {createCompleteCoursePackage} from "./complete-course-package.js";
 import {createReleaseInventory} from "./course-release.js";
 export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto}={}){
@@ -5,6 +6,9 @@ export async function createVerifiedOfflineCourse(course,options,{publicAssetsAp
  const p=await createCompleteCoursePackage(course,options,cryptoProvider);
  p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="offline.js"></script></head>');
  p.files["offline.js"]='if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});';
+ for(const name of ["course-progress-ui.js","course-progress-controller.js","course-progress-summary.js","progress-store.js","offline-contract.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
+ p.files["progress-init.js"]='import {mountCourseProgress} from "./course-progress-ui.js";\ntry{const course=await (await fetch("./course.json")).json();await mountCourseProgress({course,partition:{appId:"course-preview",tenantId:"local-demo",accountId:course.moduleId}});}catch(e){const p=document.createElement("p");p.textContent="Local progress unavailable";document.querySelector("main").prepend(p);}';
+ p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="progress-init.js"></script></head>');
  const assets=await createReleaseInventory(p,cryptoProvider);
  p.files["service-worker.js"]=`const entries=${JSON.stringify(assets.entries)};const scope=self.registration.scope;const cacheName="domislink-course:"+scope+":"+${JSON.stringify(assets.releaseId)};
  const urls=new Map(entries.map(e=>[new URL(e.path,scope).href,e]));
