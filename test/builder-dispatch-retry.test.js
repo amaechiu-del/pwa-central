@@ -1,0 +1,4 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {dispatchBuilder} from "../src/builder-dispatch.js";
+test("rate limit persists retry before releasing lease",async()=>{const calls=[];const result=await dispatchBuilder({job:{jobId:"j",kind:"lesson",status:"queued",executionAuthorized:true,dependsOn:[],attempts:1},dependencies:new Map(),ownerId:"builder",authorize:async()=>true,leases:{acquire:async()=>({token:"t"}),release:async()=>calls.push("release")},results:{},executors:new Map([["lesson",async()=>{throw Object.assign(Error("limited"),{status:429});}]]),retries:{record:async args=>{assert.equal(args.category,"rate-limit");assert.equal(args.attempts,1);calls.push("record");return {accepted:true,status:"queued",nextAttemptAt:10000};}}});assert.equal(result.status,"retry-scheduled");assert.deepEqual(calls,["record","release"]);});
