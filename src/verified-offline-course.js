@@ -1,9 +1,10 @@
+import {createLearningVisualPackage} from "./learning-visual-package.mjs";
 import {createCourseBrand} from "./course-brand.js";
 import {selectPracticeQuestions} from "./question-selection.js";
 import {readFile} from "node:fs/promises";
 import {createCompleteCoursePackage} from "./complete-course-package.js";
 import {createReleaseInventory} from "./course-release.js";
-export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,brand=null,recoverablePractice=false,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
+export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,brand=null,visualDocument=null,recoverablePractice=false,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
  if(publicAssetsApproved!==true)throw Error("Explicit public asset approval required");
  const theme=brand===null?null:createCourseBrand(brand);
  const p=await createCompleteCoursePackage(course,theme?{...options,themeColor:theme.colors.primary,backgroundColor:theme.colors.background}:options,cryptoProvider);
@@ -27,6 +28,16 @@ export async function createVerifiedOfflineCourse(course,options,{publicAssetsAp
  for(const name of ["course-search.js","course-search-ui.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
  p.files["search-init.js"]='import {mountCourseSearch} from "./course-search-ui.js";try{const response=await fetch("./course.json");if(!response.ok)throw Error("Unavailable");mountCourseSearch({course:await response.json()});}catch{const p=document.createElement("p");p.textContent="Lesson search unavailable.";document.querySelector("main").prepend(p);}';
  p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="search-init.js"></script></head>');
+ if(visualDocument!==null){
+ const lab=await createLearningVisualPackage(visualDocument);
+ for(const [name,value] of Object.entries(lab.files)){
+ const target="labs/"+name;
+ if(Object.hasOwn(p.files,target))throw Error("Visual asset collision");
+ p.files[target]=value;
+ }
+ p.files["index.html"]=p.files["index.html"].replace("</main>",'<section><h2>Interactive laboratories</h2><p><a href="labs/index.html">Open learning activities</a></p></section></main>');
+ p.files["labs/index.html"]=p.files["labs/index.html"].replace("</body>",'<p><a href="../index.html">Return to course</a></p></body>');
+ }
  const assets=await createReleaseInventory(p,cryptoProvider);
  p.files["service-worker.js"]=`const entries=${JSON.stringify(assets.entries)};const scope=self.registration.scope;const cacheName="domislink-course:"+scope+":"+${JSON.stringify(assets.releaseId)};
  const urls=new Map(entries.map(e=>[new URL(e.path,scope).href,e]));
