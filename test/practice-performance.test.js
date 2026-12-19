@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {partitionKey} from "../src/offline-contract.js";
+import {summarizePracticePerformance} from "../src/practice-performance.js";
+const partition={appId:"course",tenantId:"demo",accountId:"student"};
+const attempt={partition:partitionKey(partition),attemptId:"a",status:"submitted",officialResult:false,submittedAt:100,questionIds:["q"],answers:[{questionId:"q",optionIndex:1}]};
+const input={partition,attempts:[attempt],verifiedBanks:new Map([["v1",[{id:"q",options:["A","B"],correctIndex:1}]]]),attemptVersions:new Map([["a","v1"]])};
+test("scores matched bank",()=>assert.equal(summarizePracticePerformance(input).averagePercent,100));
+test("missing version never guesses score",()=>assert.equal(summarizePracticePerformance({...input,attemptVersions:new Map()}).averagePercent,null));
+test("rejects cross partition",()=>assert.throws(()=>summarizePracticePerformance({...input,attempts:[{...attempt,partition:"other"}]})));
