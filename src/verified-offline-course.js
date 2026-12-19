@@ -17,7 +17,7 @@ export async function createVerifiedOfflineCourse(course,options,{publicAssetsAp
  if(randomizeQuestions){p.files["questions.json"]=JSON.stringify(selectPracticeQuestions(JSON.parse(p.files["questions.json"]),{count:practiceQuestionCount}),null,2);}
  else if(practiceQuestionCount!==course.questions.length)throw Error("Question count selection requires randomization");
  if(recoverablePractice===true){
- for(const name of ["practice-attempt.js","practice-attempt-store.js","practice-recovery.js","recoverable-practice-ui.js","practice-bank-version.js","practice-bank-store.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
+ for(const name of ["practice-attempt.js","practice-attempt-store.js","practice-recovery.js","recoverable-practice-ui.js","practice-bank-version.js","practice-bank-store.js","practice-performance.js","practice-performance-ui.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
  const bankInventory=await createReleaseInventory(p,cryptoProvider);
  p.files["practice.js"]='import {mountRecoverablePractice} from "./recoverable-practice-ui.js";\nconst form=document.querySelector("#practice"),result=document.querySelector("#result");try{const response=await fetch("./questions.json");if(!response.ok)throw Error("Unavailable");const questions=await response.json();await mountRecoverablePractice({form,result,questions,partition:{appId:"course-preview",tenantId:"local-demo",accountId:'+JSON.stringify(course.moduleId)+'},attemptId:'+JSON.stringify(bankInventory.releaseId)+',durationSeconds:'+practiceDurationSeconds+'});}catch{result.textContent="Practice recovery unavailable."; }';
  }
