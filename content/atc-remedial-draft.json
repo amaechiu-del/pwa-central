@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "ATC-RMT-001",
+  "version": "1.0.0",
+  "trainingOnly": true,
+  "publicationAllowed": false,
+  "reviewStatus": "pending",
+  "officialAlignmentVerified": false,
+  "lessons": [
+    {
+      "id": "COM-01",
+      "title": "Radiotelephony fundamentals",
+      "objectives": [
+        "Identify the intended recipient and convey concise, unambiguous information."
+      ],
+      "content": "Identify the intended recipient and convey concise, unambiguous information.",
+      "exercise": "Compare two synthetic messages and identify missing identification."
+    },
+    {
+      "id": "COM-02",
+      "title": "Phraseology and clarity",
+      "objectives": [
+        "Use applicable approved phraseology; seek clarification when meaning is uncertain."
+      ],
+      "content": "Use applicable approved phraseology; seek clarification when meaning is uncertain.",
+      "exercise": "Identify ambiguous wording in fictional messages."
+    },
+    {
+      "id": "COM-03",
+      "title": "Readback and hearback",
+      "objectives": [
+        "Readback repeats relevant information; hearback checks that repetition for discrepancies."
+      ],
+      "content": "Readback repeats relevant information; hearback checks that repetition for discrepancies.",
+      "exercise": "Compare simulated assigned and repeated levels."
+    },
+    {
+      "id": "COM-04",
+      "title": "Error management",
+      "objectives": [
+        "Recognize discrepancies and avoid treating unverified information as confirmed."
+      ],
+      "content": "Recognize discrepancies and avoid treating unverified information as confirmed.",
+      "exercise": "Classify fictional messages as matching or requiring clarification."
+    },
+    {
+      "id": "COM-05",
+      "title": "Coordination",
+      "objectives": [
+        "Exchange relevant information accurately and track outstanding actions."
+      ],
+      "content": "Exchange relevant information accurately and track outstanding actions.",
+      "exercise": "Review a fictional incomplete coordination record."
+    },
+    {
+      "id": "FPM-01",
+      "title": "Flight progress strips",
+      "objectives": [
+        "Structured records represent flight identity, relevant flight data and progress."
+      ],
+      "content": "Structured records represent flight identity, relevant flight data and progress.",
+      "exercise": "Identify missing fields in a synthetic strip."
+    },
+    {
+      "id": "FPM-02",
+      "title": "Data accuracy",
+      "objectives": [
+        "Distinguish estimated, reported and confirmed information."
+      ],
+      "content": "Distinguish estimated, reported and confirmed information.",
+      "exercise": "Label conflicting synthetic reports by verification status."
+    },
+    {
+      "id": "FPM-03",
+      "title": "Progress monitoring",
+      "objectives": [
+        "Compare expected progress with reported events and identify inconsistencies."
+      ],
+      "content": "Compare expected progress with reported events and identify inconsistencies.",
+      "exercise": "Review a fictional event history for missing updates."
+    },
+    {
+      "id": "FPM-04",
+      "title": "Transfer records",
+      "objectives": [
+        "Record relevant coordination information without assuming completion of operational requirements."
+      ],
+      "content": "Record relevant coordination information without assuming completion of operational requirements.",
+      "exercise": "Identify missing confirmation in a simulated record."
+    },
+    {
+      "id": "FPM-05",
+      "title": "Integrated exercises",
+      "objectives": [
+        "Combine communication checks, record accuracy and reflective review."
+      ],
+      "content": "Combine communication checks, record accuracy and reflective review.",
+      "exercise": "Review a synthetic session and explain discrepancies."
+    }
+  ],
+  "questions": [
+    {
+      "id": "COM-01-Q1",
+      "lessonId": "COM-01",
+      "prompt": "Which statement best describes radiotelephony fundamentals?",
+      "options": [
+        "Identify the intended recipient and convey concise, unambiguous information.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Identify the intended recipient and convey concise, unambiguous information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-01-Q2",
+      "lessonId": "COM-01",
+      "prompt": "Which activity best supports practice in radiotelephony fundamentals?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Compare two synthetic messages and identify missing identification."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-02-Q1",
+      "lessonId": "COM-02",
+      "prompt": "Which statement best describes phraseology and clarity?",
+      "options": [
+        "Use applicable approved phraseology; seek clarification when meaning is uncertain.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Use applicable approved phraseology; seek clarification when meaning is uncertain.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-02-Q2",
+      "lessonId": "COM-02",
+      "prompt": "Which activity best supports practice in phraseology and clarity?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Identify ambiguous wording in fictional messages."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-03-Q1",
+      "lessonId": "COM-03",
+      "prompt": "Which statement best describes readback and hearback?",
+      "options": [
+        "Readback repeats relevant information; hearback checks that repetition for discrepancies.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Readback repeats relevant information; hearback checks that repetition for discrepancies.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-03-Q2",
+      "lessonId": "COM-03",
+      "prompt": "Which activity best supports practice in readback and hearback?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Compare simulated assigned and repeated levels."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-04-Q1",
+      "lessonId": "COM-04",
+      "prompt": "Which statement best describes error management?",
+      "options": [
+        "Recognize discrepancies and avoid treating unverified information as confirmed.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Recognize discrepancies and avoid treating unverified information as confirmed.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-04-Q2",
+      "lessonId": "COM-04",
+      "prompt": "Which activity best supports practice in error management?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Classify fictional messages as matching or requiring clarification."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-05-Q1",
+      "lessonId": "COM-05",
+      "prompt": "Which statement best describes coordination?",
+      "options": [
+        "Exchange relevant information accurately and track outstanding actions.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Exchange relevant information accurately and track outstanding actions.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "COM-05-Q2",
+      "lessonId": "COM-05",
+      "prompt": "Which activity best supports practice in coordination?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Review a fictional incomplete coordination record."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-01-Q1",
+      "lessonId": "FPM-01",
+      "prompt": "Which statement best describes flight progress strips?",
+      "options": [
+        "Structured records represent flight identity, relevant flight data and progress.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Structured records represent flight identity, relevant flight data and progress.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-01-Q2",
+      "lessonId": "FPM-01",
+      "prompt": "Which activity best supports practice in flight progress strips?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Identify missing fields in a synthetic strip."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-02-Q1",
+      "lessonId": "FPM-02",
+      "prompt": "Which statement best describes data accuracy?",
+      "options": [
+        "Distinguish estimated, reported and confirmed information.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Distinguish estimated, reported and confirmed information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-02-Q2",
+      "lessonId": "FPM-02",
+      "prompt": "Which activity best supports practice in data accuracy?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Label conflicting synthetic reports by verification status."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-03-Q1",
+      "lessonId": "FPM-03",
+      "prompt": "Which statement best describes progress monitoring?",
+      "options": [
+        "Compare expected progress with reported events and identify inconsistencies.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Compare expected progress with reported events and identify inconsistencies.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-03-Q2",
+      "lessonId": "FPM-03",
+      "prompt": "Which activity best supports practice in progress monitoring?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Review a fictional event history for missing updates."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-04-Q1",
+      "lessonId": "FPM-04",
+      "prompt": "Which statement best describes transfer records?",
+      "options": [
+        "Record relevant coordination information without assuming completion of operational requirements.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Record relevant coordination information without assuming completion of operational requirements.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-04-Q2",
+      "lessonId": "FPM-04",
+      "prompt": "Which activity best supports practice in transfer records?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Identify missing confirmation in a simulated record."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-05-Q1",
+      "lessonId": "FPM-05",
+      "prompt": "Which statement best describes integrated exercises?",
+      "options": [
+        "Combine communication checks, record accuracy and reflective review.",
+        "Unverified information should always be treated as confirmed.",
+        "Training records automatically establish operational safety."
+      ],
+      "correctIndex": 0,
+      "explanation": "Combine communication checks, record accuracy and reflective review.",
+      "classification": "original-practice"
+    },
+    {
+      "id": "FPM-05-Q2",
+      "lessonId": "FPM-05",
+      "prompt": "Which activity best supports practice in integrated exercises?",
+      "options": [
+        "Ignore discrepancies.",
+        "Skip instructor review.",
+        "Review a synthetic session and explain discrepancies."
+      ],
+      "correctIndex": 2,
+      "explanation": "The exercise practices the stated learning objective using synthetic information.",
+      "classification": "original-practice"
+    }
+  ]
+}
