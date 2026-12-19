@@ -1,0 +1,10 @@
+import {readFile,writeFile} from "node:fs/promises";
+import {createVerifiedOfflineCourse} from "../src/verified-offline-course.js";
+import {createCourseZip} from "../src/course-zip.js";
+const [coursePath,visualPath,origin,output,approval]=process.argv.slice(2);
+if(!coursePath||!visualPath||!origin||!output?.endsWith(".zip")||approval!=="--approved-public-assets")throw Error("Usage: node scripts/export-integrated-course.mjs COURSE.json VISUALS.json HTTPS_ORIGIN OUTPUT.zip --approved-public-assets");
+const course=JSON.parse(await readFile(coursePath,"utf8"));
+const visualDocument=JSON.parse(await readFile(visualPath,"utf8"));
+const pkg=await createVerifiedOfflineCourse(course,{origin,name:course.moduleId},{publicAssetsApproved:true,visualDocument,recoverablePractice:true});
+await writeFile(output,await createCourseZip(pkg),{flag:"wx"});
+console.log(JSON.stringify({output,releaseId:pkg.inventory.releaseId,publicationAllowed:false}));
