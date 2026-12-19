@@ -120,3 +120,25 @@ sqlTest("missing or cyclic dependencies and tampered persisted authority fail cl
   update.run(JSON.stringify({...jobs[0],executionAuthorized:true}),jobs[0].jobId);
   await assert.rejects(loadBuilderSnapshot(f.db,{sourceId:"math",targetVersion:"2",builderIds:["builder"],now:f.clock()}),/Invalid persisted/);
 });
+
+import {createEducationalDraftRequest,createEducationalBuilderExecutor} from "../src/educational-generation.js";
+import {generateJss1FractionsDraft} from "../src/fractions-draft-generator.js";
+import {createSyllabusDraft} from "../src/syllabus-draft.js";
+sqlTest("real educational executor completes lesson then mock with scoped draft records",async t=>{
+  const f=fixture(t);await f.seed("math");
+  const syllabus=createSyllabusDraft({status:"extracted",source:{sourceId:"math",sha256:"a".repeat(64)},
+    content:{topics:[{id:"topic",title:"Fractions"}]}},
+    {authorityId:"NERDC",country:"NG",qualification:"JSS1",subject:"Mathematics",version:"2"});
+  const executor=createEducationalBuilderExecutor({
+    loadRequest:async job=>createEducationalDraftRequest({
+      packet:{kind:job.kind,artifactId:job.artifactId,status:"ready",publicationAllowed:false,revision:job.targetVersion},
+      syllabus,instructionVersion:"1",topicIds:["topic"],questionCount:25}),
+    generate:generateJss1FractionsDraft
+  });
+  assert.equal((await f.run("math",register(executor))).results[0].status,"completed");
+  assert.equal((await f.run("math",register(executor))).results[0].status,"completed");
+  const drafts=f.sqlite.prepare("SELECT result_json FROM deis_builder_results").all().map(r=>JSON.parse(r.result_json));
+  assert.equal(drafts.length,2);assert.ok(drafts.every(d=>d.questions.length===25&&d.reviewStatus==="pending"&&d.publicationAllowed===false));
+  assert.ok(drafts.some(d=>d.kind==="lesson"&&d.workedExamples.length===6));
+  assert.ok(drafts.some(d=>d.kind==="mockExam"&&d.officialPassMark===null));
+});

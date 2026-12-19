@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "deis-original-jss1-fractions",
+  "sourceType": "user-requested-original-authoring-brief",
+  "authorityId": "NERDC",
+  "authorityVerified": false,
+  "officialSourceUrl": null,
+  "officialRequirements": null,
+  "country": "NG",
+  "qualification": "JSS1",
+  "subject": "Mathematics",
+  "language": "en",
+  "instructionVersion": "deis-original-draft-v1",
+  "questionCount": 25,
+  "topics": [
+    {
+      "id": "fractions",
+      "title": "Fractions",
+      "objectives": []
+    }
+  ],
+  "reviewRequired": true,
+  "publicationAllowed": false
+}
