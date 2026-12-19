@@ -1,0 +1,10 @@
+import {readFile,writeFile} from "node:fs/promises";
+import {webcrypto} from "node:crypto";
+import {createVerifiedOfflineCourse} from "../src/verified-offline-course.js";
+import {createCourseZip} from "../src/course-zip.js";
+if(process.argv.length!==4||process.argv[2]!=="--approved-public-assets")throw Error("Usage: node scripts/export-course-zip.mjs --approved-public-assets https://staging-origin");
+const course=JSON.parse(await readFile(new URL("../content/atc-remedial-draft.json",import.meta.url),"utf8"));
+const pkg=await createVerifiedOfflineCourse(course,{origin:process.argv[3],name:"DomisLink ATC Training Preview"},{publicAssetsApproved:true,cryptoProvider:webcrypto,recoverablePractice:true});
+const zip=await createCourseZip(pkg,webcrypto);
+await writeFile("domislink-course-preview.zip",zip,{flag:"wx"});
+console.log("Draft archive created",pkg.inventory.releaseId,zip.length);
