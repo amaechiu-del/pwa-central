@@ -1,0 +1,5 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {dispatchBuilderBatch} from "../src/builder-batch-dispatch.js";
+test("independent jobs respect concurrency limit",async()=>{let active=0,peak=0;const jobs=Array.from({length:6},(_,i)=>({jobId:String(i),kind:"lesson",status:"queued",executionAuthorized:true,dependsOn:[]}));const results=await dispatchBuilderBatch({jobs,concurrency:2,dependencies:new Map(),ownerId:"test",authorize:async()=>true,leases:{acquire:async()=>({token:"test"}),release:async()=>true},results:{complete:async()=>({accepted:true})},executors:new Map([["lesson",async()=>{active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,5));active--;return {publicationAllowed:false,reviewStatus:"pending"};}]])});assert.equal(peak,2);assert.ok(results.every(r=>r.status==="completed"));assert.deepEqual(results.map(r=>r.jobId),jobs.map(j=>j.jobId));});
+test("duplicate jobs rejected before dispatch",async()=>{await assert.rejects(dispatchBuilderBatch({jobs:[{jobId:"x"},{jobId:"x"}]}),/duplicate/);});
