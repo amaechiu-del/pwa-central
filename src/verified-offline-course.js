@@ -2,7 +2,7 @@ import {selectPracticeQuestions} from "./question-selection.js";
 import {readFile} from "node:fs/promises";
 import {createCompleteCoursePackage} from "./complete-course-package.js";
 import {createReleaseInventory} from "./course-release.js";
-export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
+export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,recoverablePractice=false,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
  if(publicAssetsApproved!==true)throw Error("Explicit public asset approval required");
  const p=await createCompleteCoursePackage(course,options,cryptoProvider);
  p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="offline.js"></script></head>');
@@ -16,6 +16,11 @@ export async function createVerifiedOfflineCourse(course,options,{publicAssetsAp
  if(typeof randomizeQuestions!=="boolean")throw Error("Invalid randomization setting");
  if(randomizeQuestions){p.files["questions.json"]=JSON.stringify(selectPracticeQuestions(JSON.parse(p.files["questions.json"]),{count:practiceQuestionCount}),null,2);}
  else if(practiceQuestionCount!==course.questions.length)throw Error("Question count selection requires randomization");
+ if(recoverablePractice===true){
+ for(const name of ["practice-attempt.js","practice-attempt-store.js","practice-recovery.js","recoverable-practice-ui.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
+ const bankInventory=await createReleaseInventory(p,cryptoProvider);
+ p.files["practice.js"]='import {mountRecoverablePractice} from "./recoverable-practice-ui.js";\nconst form=document.querySelector("#practice"),result=document.querySelector("#result");try{const response=await fetch("./questions.json");if(!response.ok)throw Error("Unavailable");const questions=await response.json();await mountRecoverablePractice({form,result,questions,partition:{appId:"course-preview",tenantId:"local-demo",accountId:'+JSON.stringify(course.moduleId)+'},attemptId:'+JSON.stringify(bankInventory.releaseId)+',durationSeconds:'+practiceDurationSeconds+'});}catch{result.textContent="Practice recovery unavailable."; }';
+ }
  const assets=await createReleaseInventory(p,cryptoProvider);
  p.files["service-worker.js"]=`const entries=${JSON.stringify(assets.entries)};const scope=self.registration.scope;const cacheName="domislink-course:"+scope+":"+${JSON.stringify(assets.releaseId)};
  const urls=new Map(entries.map(e=>[new URL(e.path,scope).href,e]));
