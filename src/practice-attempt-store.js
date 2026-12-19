@@ -7,6 +7,7 @@ export async function openPracticeAttemptStore({partition,indexedDB=globalThis.i
  function transact(mode,work){return new Promise((resolve,reject)=>{const tx=db.transaction("attempts",mode),store=tx.objectStore("attempts");let result;tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(tx.error||Error("Attempt transaction aborted"));try{work(store,v=>{result=v;},tx);}catch(e){tx.abort();reject(e);}});}
  return {
  create(attempt){if(attempt.partition!==key||attempt.status!=="active"||attempt.officialResult!==false)throw Error("Invalid attempt");return transact("readwrite",(s,set)=>{s.add(attempt,idFor(attempt.attemptId));set(attempt);});},
+ list(){return transact("readonly",(s,set)=>{const rows=[],r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(!c){set(rows);return;}if(c.value.partition===key)rows.push(c.value);c.continue();};});},
  load(id){return transact("readonly",(s,set)=>{const r=s.get(idFor(id));r.onsuccess=()=>set(r.result??null);});},
  update(id,change){return transact("readwrite",(s,set,tx)=>{const k=idFor(id),r=s.get(k);r.onsuccess=()=>{try{if(!r.result)throw Error("Unknown attempt");const next=updatePracticeAttempt(r.result,{...change,partition:scope});s.put(next,k);set(next);}catch{tx.abort();}};});},
  remove(id){return transact("readwrite",s=>{s.delete(idFor(id));});},
