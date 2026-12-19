@@ -8,7 +8,7 @@ export async function retrieveSnapshot({policy,registry,sourceId,fetcher=globalT
  const response=await fetcher(url,{...options,signal:AbortSignal.timeout(15000)});
  if(!response.ok||response.redirected)throw new Error("Source retrieval failed");
  const mediaType=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
- if(!["application/pdf","application/json","text/html","application/xml","text/xml","text/plain"].includes(mediaType))throw new Error("Unsupported media type");
+ if(!["application/pdf","application/json","text/html","application/xml","text/xml","text/plain","text/csv","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"].includes(mediaType))throw new Error("Unsupported media type");
  if(Number(response.headers.get("content-length"))>maxBytes)throw new Error("Source exceeds byte limit");
  if(!response.body)throw new Error("Missing source body");
  const reader=response.body.getReader(),chunks=[];let size=0;

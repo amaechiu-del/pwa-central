@@ -18,3 +18,14 @@ Local Node 24.24.0: 34 selected tests passed (27 existing related tests, 7 new t
 
 ### Remaining gates
 Verified provider registration and authenticated source authorization; official provenance verification; authorized staging schema application and actual D1 acceptance; scoped instructor review and separate publication approval. The committed lane configuration remains disabled.
+
+## Batch 2 of 10 — Document extraction and Studio integration
+
+- Reuses the document intelligence router and hash-verified snapshot boundary; exact MIME allowlist now includes CSV, DOCX and XLSX.
+- Node-only operator adapters extract text from DOCX/XLSX using Python standard library, HTML with inert HTMLParser, and text PDF through explicit opt-in pdftotext. Bounds input, archive expansion, entry count, output, and process time; rejects macros, traversal, encrypted members and DTD/entity declarations; omits spreadsheet formula cells. Does not execute scripts or formulas, fetch embedded URLs or unpack to disk.
+- This is plain text extraction, not full layout fidelity, OCR, official verification or an Office/PDF sandbox. Native PDF parsing and other untrusted sources require independently enforced process/network isolation. Missing tooling fails closed. No Worker-side subprocess or live parser service provisioned.
+- Studio contract recovered from existing review/deis-generation-v1 commit 7b811fea652fce54958dffd9c879376e74b85c87. The existing runner and contract are content-hash pinned; no duplicate Studio implementation, endpoint, credentials or bearer-token workaround.
+- Bridge maps DEIS lesson, practiceQuestions and visualAids into the actual Studio v1 lesson, questions and illustration kinds. It hashes the context into request identity, checks reply identity, zero-spend/template metadata and review gates, and preserves original DEIS provenance. Studio optional review never strips DEIS pending review. Other kinds and >50 questions fail closed; no real LLM provider is connected.
+- Trusted loadDraftRequest callback binds a canonical request/context to the exact source/version/artifact job. Integration remains operator-local and disabled for real orchestrated execution.
+
+Evidence: local Node 24.24.0 selected suites plus the 9 existing Studio contract tests, 99 passed, 0 skipped. Includes actual generated DOCX/XLSX/PDF inputs, malformed archives, HTML stripping, and lesson/questions/illustration using the exact retrieved pinned Studio runner. Cross-repository test is opt-in with DEIS_STUDIO_RUNNER; standard CI must not fetch or execute unpinned remote code. Production untouched.

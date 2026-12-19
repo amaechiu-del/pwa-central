@@ -2,8 +2,8 @@
 const kindsByLane = new Map([
   ["source", ["source"]], ["normalize", ["normalize"]],
   ["syllabus", ["syllabus"]], ["lesson", ["course", "lesson"]],
-  ["assessment", ["question", "mockExam"]],
-  ["visual", ["visualAid", "simulation"]], ["pwa", ["pwa"]],
+  ["assessment", ["question", "practiceQuestions", "mockExam"]],
+  ["visual", ["visualAid", "visualAids", "simulation"]], ["pwa", ["pwa"]],
   ["review", ["review"]], ["test", ["test"]]
 ]);
 
