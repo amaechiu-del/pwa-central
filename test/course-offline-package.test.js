@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {Script} from "node:vm";
+import {readFileSync} from "node:fs";
+import {createOfflineCoursePackage} from "../src/course-offline-package.js";
+const c=JSON.parse(readFileSync(new URL("../content/atc-remedial-draft.json",import.meta.url),"utf8"));
+const m={origin:"https://example.com",name:"Training",icons:[{src:"/icons/192.png",sizes:"192x192",type:"image/png",purpose:"any"},{src:"/icons/512.png",sizes:"512x512",type:"image/png",purpose:"any"}]};
+const opts={releaseId:"a".repeat(64),publicAssetsApproved:true};
+test("requires explicit public asset approval",()=>assert.throws(()=>createOfflineCoursePackage(c,m,{...opts,publicAssetsApproved:false})));
+test("requires digest format",()=>assert.throws(()=>createOfflineCoursePackage(c,m,{...opts,releaseId:"bad"})));
+test("worker parses and package retains draft gate",()=>{const p=createOfflineCoursePackage(c,m,opts);new Script(p.files["service-worker.js"]);assert.equal(p.publicationAllowed,false);assert.equal(p.offlinePolicy.privateDataCached,false);assert.match(p.files["index.html"],/offline.js/);});
