@@ -1,10 +1,13 @@
+import {createCourseBrand} from "./course-brand.js";
 import {selectPracticeQuestions} from "./question-selection.js";
 import {readFile} from "node:fs/promises";
 import {createCompleteCoursePackage} from "./complete-course-package.js";
 import {createReleaseInventory} from "./course-release.js";
-export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,recoverablePractice=false,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
+export async function createVerifiedOfflineCourse(course,options,{publicAssetsApproved=false,cryptoProvider=globalThis.crypto,practiceDurationSeconds=1500,brand=null,recoverablePractice=false,randomizeQuestions=false,practiceQuestionCount=course.questions.length}={}){
  if(publicAssetsApproved!==true)throw Error("Explicit public asset approval required");
- const p=await createCompleteCoursePackage(course,options,cryptoProvider);
+ const theme=brand===null?null:createCourseBrand(brand);
+ const p=await createCompleteCoursePackage(course,theme?{...options,themeColor:theme.colors.primary,backgroundColor:theme.colors.background}:options,cryptoProvider);
+ if(theme){p.files["course.css"]+="\n"+theme.css;p.files["brand.json"]=JSON.stringify({schemaVersion:theme.schemaVersion,name:theme.name,colors:theme.colors},null,2);}
  p.files["index.html"]=p.files["index.html"].replace("</head>",'<script type="module" src="offline.js"></script></head>');
  p.files["offline.js"]='if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});';
  for(const name of ["course-progress-ui.js","course-progress-controller.js","course-progress-summary.js","progress-store.js","offline-contract.js"])p.files[name]=await readFile(new URL(name,import.meta.url),"utf8");
