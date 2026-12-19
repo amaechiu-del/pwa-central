@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {webcrypto} from "node:crypto";
+import {readFileSync} from "node:fs";
+import {createCourseIcon} from "../src/course-icons.js";
+import {createCompleteCoursePackage} from "../src/complete-course-package.js";
+import {verifyReleaseInventory} from "../src/course-release.js";
+const c=JSON.parse(readFileSync(new URL("../content/atc-remedial-draft.json",import.meta.url),"utf8"));
+test("PNG signature and dimensions",()=>{for(const size of [192,512]){const b=createCourseIcon(size);assert.equal(b.subarray(1,4).toString(),"PNG");assert.equal(b.readUInt32BE(16),size);assert.equal(b.readUInt32BE(20),size);}});
+test("reject unsupported size",()=>assert.throws(()=>createCourseIcon(128)));
+test("package includes icons and valid inventory",async()=>{const p=await createCompleteCoursePackage(c,{origin:"https://example.com",name:"ATC Training"},webcrypto);assert.ok(p.files["icons/512.png"]);assert.equal(await verifyReleaseInventory(p,p.inventory,webcrypto),true);});
