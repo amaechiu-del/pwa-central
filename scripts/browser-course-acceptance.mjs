@@ -22,6 +22,7 @@ try{
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await context.setOffline(true);
  await page.reload();
+ const search=page.getByRole("searchbox",{name:"Search lessons"});await search.fill("radiotelephony");await page.getByRole("status").filter({hasText:/matching lessons/}).waitFor();assert.ok(await search.locator("xpath=../..").locator("a").count()>0);await search.fill("zzzzunmatched");await page.getByRole("status").filter({hasText:"0 matching lessons"}).waitFor();
  await page.locator("#practice fieldset").last().waitFor();
  await score();
  await page.getByRole("status").filter({hasText:"1 / 10 lessons completed"}).waitFor();
