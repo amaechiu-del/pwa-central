@@ -3,7 +3,7 @@ import {retrieveSnapshot} from "./source-snapshot.js";
 import {compareSnapshots,extractDraft} from "./snapshot-version.js";
 export async function runCurriculumUpdates({policy,registry,store,fetcher=globalThis.fetch,now=new Date(),concurrency=3}){
  if(!Number.isInteger(concurrency)||concurrency<1||concurrency>5||!store?.latest||!store?.save)throw Error("Invalid update configuration");
- if(policy?.monitoringEnabled!==true)return {status:"disabled",results:[],publicationAllowed:false};
+ if(policy?.monitoring?.enabled!==true)return {status:"disabled",results:[],publicationAllowed:false};
  const sources=selectVerifiedSources(policy,registry),results=[];
  for(let i=0;i<sources.length;i+=concurrency){
  results.push(...await Promise.all(sources.slice(i,i+concurrency).map(async source=>{
