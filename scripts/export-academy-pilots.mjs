@@ -1,0 +1,12 @@
+import {readFile,mkdir,writeFile} from "node:fs/promises";
+import {join} from "node:path";
+import {createAcademyPilotPackages} from "../src/academy-pilot-packages.mjs";
+import {createCourseZip} from "../src/course-zip.js";
+const [origin,out,approval,...extra]=process.argv.slice(2);
+if(!origin||!out||approval!=="--approved-public-assets"||extra.length)throw Error("Usage: node scripts/export-academy-pilots.mjs HTTPS_ORIGIN NEW_OUTPUT_DIRECTORY --approved-public-assets");
+const load=async name=>JSON.parse(await readFile(new URL("../content/"+name+".json",import.meta.url),"utf8"));
+const packages=await createAcademyPilotPackages(await load("jss1-fractions-draft"),await load("atc-remedial-draft"),await load("learning-visual-drafts"),{origin,publicAssetsApproved:true});
+const archives=await Promise.all(Object.entries(packages).map(async ([key,p])=>({key,bytes:await createCourseZip(p),releaseId:p.inventory.releaseId})));
+await mkdir(out);
+for(const a of archives)await writeFile(join(out,a.key+".zip"),a.bytes,{flag:"wx"});
+console.log(JSON.stringify({publicationAllowed:false,reviewStatus:"pending",packages:archives.map(({key,releaseId,bytes})=>({key,releaseId,byteLength:bytes.length}))},null,2));
