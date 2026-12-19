@@ -1,7 +1,10 @@
+import {openPracticeBankStore} from "./practice-bank-store.js";
 import {recoverPracticeSession} from "./practice-recovery.js";
 export async function mountRecoverablePractice({form,result,questions,partition,attemptId,durationSeconds}){
  const pointer="domislink-practice:"+JSON.stringify([partition,attemptId]);
  const selected=localStorage.getItem(pointer)||attemptId;
+ const banks=await openPracticeBankStore({partition});
+ try{await banks.associate(selected,questions);const snapshot=await banks.load(selected);if(!snapshot)throw Error("Missing bank snapshot");questions=snapshot.bank;}finally{banks.close();}
  const session=await recoverPracticeSession({partition,attemptId:selected,questions,durationSeconds});
  const status=document.createElement("p");status.setAttribute("role","status");form.prepend(status);
  const fields=new Map();let interval,queue=Promise.resolve();
