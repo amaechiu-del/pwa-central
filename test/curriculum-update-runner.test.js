@@ -1,0 +1,5 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {runCurriculumUpdates} from "../src/curriculum-update-runner.js";
+test("disabled monitoring performs no network requests",async()=>{const r=await runCurriculumUpdates({policy:{monitoringEnabled:false},registry:[],store:{latest(){throw Error("unexpected");},save(){throw Error("unexpected");}},fetcher(){throw Error("unexpected");}});assert.equal(r.status,"disabled");});
+test("verified source produces draft only",async()=>{const policy={standard:"DEIS",monitoringEnabled:true,regions:["Nigeria"],authorities:[{id:"NERDC"}]},registry=[{id:"test",region:"Nigeria",authorityId:"NERDC",status:"verified",verifiedBy:"test-reviewer",verifiedAt:"2026-01-01",url:"https://example.invalid/curriculum"}];let saved;const r=await runCurriculumUpdates({policy,registry,store:{latest:async()=>null,save:async x=>{saved=x;}},fetcher:async()=>new Response('{"topics":[]}',{headers:{"content-type":"application/json"}})});assert.equal(r.results[0].status,"initial");assert.equal(saved.draft.publicationAllowed,false);assert.equal(saved.draft.status,"extracted");});
