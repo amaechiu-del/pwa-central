@@ -11,7 +11,9 @@ try{
  assert.equal(await page.locator("#practice fieldset").count(),20);
  const questions=await page.evaluate(async()=>await (await fetch("./questions.json")).json());
  async function score(){for(let i=0;i<questions.length;i++)await page.locator('input[name="q'+i+'"][value="'+questions[i].correctIndex+'"]').check();await page.getByRole("button",{name:"Score practice"}).click();assert.equal(await page.locator("#result strong").textContent(),"20 / 20");assert.equal(await page.locator("#result p").count(),20);}
+ await page.getByLabel("Practice time remaining").waitFor();
  await score();
+ assert.equal(await page.locator("#practice input").first().isDisabled(),true);
  const completion=page.getByRole("checkbox",{name:"Mark lesson complete"}).first();
  await completion.check();
  await page.getByRole("status").filter({hasText:"1 / 10 lessons completed"}).waitFor();
@@ -29,5 +31,13 @@ try{
  await page.reload();
  await page.getByRole("status").filter({hasText:"0 / 10 lessons completed"}).waitFor();
  assert.equal(await completion.isChecked(),false);
+ await page.clock.install();
+ await page.reload();
+ await page.locator("#practice fieldset").last().waitFor();
+ await page.getByLabel("Practice time remaining").waitFor();
+ await page.clock.fastForward(1501000);
+ await page.locator("#result strong").waitFor();
+ assert.equal(await page.locator("#result strong").textContent(),"0 / 20");
+ assert.equal(await page.locator("#practice input").first().isDisabled(),true);
  console.log("PASS: Chromium lessons, practice scoring, service worker control, offline reload and offline scoring");
 }finally{await browser.close();}
