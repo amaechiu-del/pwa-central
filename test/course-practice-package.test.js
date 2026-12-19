@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createPracticePackage} from "../src/course-practice-package.js";
+const course=JSON.parse(readFileSync(new URL("../content/atc-remedial-draft.json",import.meta.url),"utf8"));
+const opts={origin:"https://example.com",name:"Training",icons:[{src:"/icons/192.png",sizes:"192x192",type:"image/png",purpose:"any"},{src:"/icons/512.png",sizes:"512x512",type:"image/png",purpose:"any"}]};
+test("composes practice and manifest files",()=>{const p=createPracticePackage(course,opts);assert.equal(JSON.parse(p.files["questions.json"]).length,20);assert.ok(p.files["practice.js"]);assert.match(p.files["index.html"],/manifest.webmanifest/);});
+test("rejects invalid answer",()=>assert.throws(()=>createPracticePackage({...course,questions:[{...course.questions[0],correctIndex:99}]},opts)));
+test("rejects unknown lesson",()=>assert.throws(()=>createPracticePackage({...course,questions:[{...course.questions[0],lessonId:"unknown"}]},opts)));
+test("retains draft gate",()=>assert.equal(createPracticePackage(course,opts).publicationAllowed,false));
