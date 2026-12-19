@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {windTriangle,equivalentAirspeed} from "../src/flight-training-models.js";
+const base={track:0,tas:100,windFrom:0,windSpeed:20};
+test("headwind reduces ground speed",()=>assert.equal(windTriangle(base).groundSpeed,80));
+test("tailwind increases ground speed",()=>assert.equal(windTriangle({...base,windFrom:180}).groundSpeed,120));
+test("right crosswind requires right correction",()=>assert.ok(windTriangle({...base,windFrom:90}).correctionDegrees>0));
+test("impossible crosswind rejected",()=>assert.equal(windTriangle({...base,windFrom:90,windSpeed:120}).status,"unachievable"));
+test("standard density EAS equals TAS",()=>assert.equal(equivalentAirspeed({tas:100,density:1.225}).eas,100));
+test("invalid density rejected",()=>assert.throws(()=>equivalentAirspeed({tas:100,density:0})));
