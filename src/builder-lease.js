@@ -5,7 +5,7 @@ export function createBuilderLease(db,{cryptoProvider=globalThis.crypto,clock=Da
  async acquire({jobId,ownerId,ttlSeconds=120}){
  if(typeof jobId!=="string"||!jobId||typeof ownerId!=="string"||!ownerId||!Number.isInteger(ttlSeconds)||ttlSeconds<10||ttlSeconds>900)throw Error("Invalid lease");
  const now=clock(),token=cryptoProvider.randomUUID(),expiresAt=now+ttlSeconds*1000;
- const row=await db.prepare("INSERT INTO deis_builder_leases (job_id,owner_id,token,expires_at) SELECT job_id,?,?,? FROM deis_regeneration_jobs WHERE job_id=? AND status='queued' ON CONFLICT(job_id) DO UPDATE SET owner_id=excluded.owner_id,token=excluded.token,expires_at=excluded.expires_at WHERE deis_builder_leases.expires_at<=? RETURNING job_id,token,expires_at").bind(ownerId,token,expiresAt,jobId,now).first();
+ const row=await db.prepare("INSERT INTO deis_builder_leases (job_id,owner_id,token,expires_at) SELECT job_id,?,?,? FROM deis_regeneration_jobs WHERE job_id=? AND status='queued' AND NOT EXISTS (SELECT 1 FROM deis_builder_retries r WHERE r.job_id=deis_regeneration_jobs.job_id AND (r.next_attempt_at IS NULL OR r.next_attempt_at>?)) ON CONFLICT(job_id) DO UPDATE SET owner_id=excluded.owner_id,token=excluded.token,expires_at=excluded.expires_at WHERE deis_builder_leases.expires_at<=? RETURNING job_id,token,expires_at").bind(ownerId,token,expiresAt,jobId,now,now).first();
  return row?{jobId,ownerId,token,expiresAt,executionAuthorized:false}:null;
  },
  async renew({jobId,token,ttlSeconds=120}){
