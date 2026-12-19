@@ -8,8 +8,9 @@ export function planBuilderProgression({jobs,builders,active=[],now=Date.now()})
  for(const job of jobs){
  if(activeIds.has(job.jobId)){blocked.push({jobId:job.jobId,status:"active"});continue;}
  if(job.status!=="queued"||job.executionAuthorized!==true){blocked.push({jobId:job.jobId,status:"not-eligible"});continue;}
+ if(job.dependsOn.some(id=>["failed","review-required"].includes(dependencies.get(id)?.status))){blocked.push({jobId:job.jobId,status:"dependency-review"});continue;}
  if(job.dependsOn.some(id=>dependencies.get(id)?.status!=="completed")){blocked.push({jobId:job.jobId,status:"waiting-dependencies"});continue;}
- if(job.nextAttemptAt!=null&&job.nextAttemptAt>now){blocked.push({jobId:job.jobId,status:"waiting-retry"});continue;}
+ if(job.nextAttemptAt!=null&&(!Number.isFinite(job.nextAttemptAt)||job.nextAttemptAt>now)){blocked.push({jobId:job.jobId,status:"waiting-retry"});continue;}
  ready.push(job);
  }
  return {assignments:allocateBuilders({jobs:ready,builders,active}),blocked,executionAuthorized:false};

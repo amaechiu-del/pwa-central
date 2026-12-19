@@ -5,3 +5,4 @@ CREATE TABLE IF NOT EXISTS deis_builder_leases (
  token TEXT NOT NULL UNIQUE,
  expires_at INTEGER NOT NULL
 );
+CREATE INDEX IF NOT EXISTS deis_builder_leases_owner_expiry_idx ON deis_builder_leases(owner_id,expires_at);
