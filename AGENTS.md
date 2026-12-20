@@ -12,5 +12,5 @@ Extend existing framework-neutral PWA utilities into the shared PWA Factory. Ins
 Documentation adoption does not establish functional acceptance.
 
 ## Direct delivery (DUIS 2026-12-20)
-- Pinned central standard: https://github.com/amaechiu-del/domislink-services-registry/blob/0bbe9f8b32022272611ab7b11c0e7610a575b717/docs/DUIS_DIRECT_CLOUDFLARE_DELIVERY.md
+- Pinned central standard: https://github.com/amaechiu-del/domislink-services-registry/blob/2aaa5e730b37b27e145f0798dee27d20d0f72f0f/docs/DUIS_DIRECT_CLOUDFLARE_DELIVERY.md
 - Keep the shared library in its existing foundation/browser CI. Applications consume pinned modules in their own approved staging pipeline; do not deploy this library as a Worker or transfer source archives to Cloudflare agents. Existing academy runtime adapters and live identity/storage acceptance remain release gates. No automatic production release.
