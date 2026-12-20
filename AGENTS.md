@@ -10,3 +10,7 @@ Primary internal standards, not exclusive sources of truth. Reuse existing asset
 Extend existing framework-neutral PWA utilities into the shared PWA Factory. Inspect existing tests and registry before adding modules. Preserve per-origin service workers, opt-in public caching and controlled updates. Resolve OneLink versus central SSO terminology through verified existing contracts, not a new identity provider.
 
 Documentation adoption does not establish functional acceptance.
+
+## Direct delivery (DUIS 2026-12-20)
+- Pinned central standard: https://github.com/amaechiu-del/domislink-services-registry/blob/0bbe9f8b32022272611ab7b11c0e7610a575b717/docs/DUIS_DIRECT_CLOUDFLARE_DELIVERY.md
+- Keep the shared library in its existing foundation/browser CI. Applications consume pinned modules in their own approved staging pipeline; do not deploy this library as a Worker or transfer source archives to Cloudflare agents. Existing academy runtime adapters and live identity/storage acceptance remain release gates. No automatic production release.
