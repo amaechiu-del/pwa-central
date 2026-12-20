@@ -1,6 +1,6 @@
 # DEIS V1 construction checkpoint — 2026-12-20
 
-This is an isolated construction candidate, not a production release. The machine-readable companion is `config/deis-v1-release-readiness.json`. The baseline `3786955bf2982cf1ce6b411d875b2e692eb9607c` passed GitHub Actions foundation run 50613516646 and browser run 50613516634. New integrated academy browser tests have been added; do not mark them passed without their own run evidence.
+This is an isolated construction candidate, not a production release. The machine-readable companion is `config/deis-v1-release-readiness.json`. The baseline `3786955bf2982cf1ce6b411d875b2e692eb9607c` passed GitHub Actions foundation run 50613516646 and browser run 50613516634. The integrated academy browser step passed on commit `102ab3b603bfbf8e449dc20e3e27e0efb4194fba`, run 50616216365, job 156183525199, step 9. Foundation run 50616216392 also passed. These are loopback Chromium tests only; hosted acceptance remains pending.
 
 ## Reproduce without production access
 
