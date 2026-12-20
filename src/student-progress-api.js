@@ -12,9 +12,10 @@ export function createStudentProgressHandler({db,appId,verifySession,resolveMemb
  let scope;
  try{scope=await resolveStudentScope({credential:credential.slice(7),appId,tenantId:request.headers.get("X-Tenant-ID"),verifySession,resolveMembership});}
  catch{return reply(403,{error:"access-denied"});}
- const repo=repositoryFactory(db,scope);
+ let repo;
+ try{repo=repositoryFactory(db,scope);}catch{return reply(503,{error:"unavailable"});}
  if(request.method==="GET"){
- try{return reply(200,{records:await repo.list(),officialResult:false});}catch{return reply(503,{error:"unavailable"});}
+ try{const records=await repo.list();const allowed=[];for(const record of records){if(await authorizeLesson(scope,record.lessonId)===true)allowed.push(record);}return reply(200,{records:allowed,officialResult:false});}catch{return reply(503,{error:"unavailable"});}
  }
  if(!/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type")??""))return reply(415,{error:"unsupported-media"});
  let body;
