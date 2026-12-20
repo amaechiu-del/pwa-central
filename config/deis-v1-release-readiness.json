@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "standard": "DEIS",
+  "candidate": "v1-construction",
+  "repository": "amaechiu-del/pwa-central",
+  "branch": "feature/dpas-manifest-factory",
+  "updatedAt": "2026-12-20",
+  "verifiedBaseline": {
+    "commit": "3786955bf2982cf1ce6b411d875b2e692eb9607c",
+    "workflowRuns": [
+      {
+        "id": 50613516646,
+        "conclusion": "success"
+      },
+      {
+        "id": 50613516634,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "construction": [
+    {
+      "batch": 1,
+      "name": "Builder orchestration",
+      "status": "constructed"
+    },
+    {
+      "batch": 2,
+      "name": "Document extraction and AI Studio bridge",
+      "status": "constructed",
+      "limitation": "Paid/live AI provider execution not verified"
+    },
+    {
+      "batch": 3,
+      "name": "Curriculum/instruction updater",
+      "status": "constructed",
+      "limitation": "Live official-source verification and scheduler unverified"
+    },
+    {
+      "batch": 4,
+      "name": "Original educational content",
+      "status": "constructed"
+    },
+    {
+      "batch": 5,
+      "name": "Graphics and learning simulations",
+      "status": "constructed"
+    },
+    {
+      "batch": 6,
+      "name": "Offline course packaging",
+      "status": "constructed"
+    },
+    {
+      "batch": 7,
+      "name": "Central education service adapters",
+      "status": "constructed",
+      "limitation": "Live identity and database bindings unverified"
+    },
+    {
+      "batch": 8,
+      "name": "Academy package integration",
+      "status": "constructed",
+      "limitation": "Integration into consuming application repositories unverified"
+    },
+    {
+      "batch": 9,
+      "name": "Functional/security acceptance",
+      "status": "partial",
+      "limitation": "Dedicated integrated browser suite added; hosted acceptance and tenant isolation on live services pending"
+    },
+    {
+      "batch": 10,
+      "name": "Release consolidation",
+      "status": "candidate"
+    }
+  ],
+  "requiredGates": [
+    {
+      "id": "integrated-course-browser",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "official-source-verification",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "instructor-review",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "academy-staging-consumer",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "hosted-cloudflare-offline",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "central-sso-student-sync",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "live-tenant-isolation",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "owner-publication-approval",
+      "status": "pending",
+      "evidence": null
+    }
+  ],
+  "updater": {
+    "standard": "DEIS",
+    "checkIntervalHours": 24,
+    "regions": [
+      "Nigeria",
+      "West Africa",
+      "International Aviation"
+    ],
+    "regenerate": [
+      "Syllabi",
+      "Courses",
+      "Lessons",
+      "Questions",
+      "Visual aids",
+      "Mock examinations",
+      "PWAs"
+    ],
+    "officialSourceVerificationRequired": true,
+    "instructorReviewRequired": true,
+    "automaticPublication": false
+  },
+  "publicationAllowed": false,
+  "productionChanged": false
+}
