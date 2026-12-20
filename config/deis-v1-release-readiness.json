@@ -67,7 +67,7 @@
       "batch": 9,
       "name": "Functional/security acceptance",
       "status": "partial",
-      "limitation": "Dedicated integrated browser suite added; hosted acceptance and tenant isolation on live services pending"
+      "limitation": "Integrated Chromium acceptance passed; hosted and live tenant isolation remain pending"
     },
     {
       "batch": 10,
@@ -78,8 +78,15 @@
   "requiredGates": [
     {
       "id": "integrated-course-browser",
-      "status": "pending",
-      "evidence": null
+      "status": "passed",
+      "evidence": {
+        "commit": "102ab3b603bfbf8e449dc20e3e27e0efb4194fba",
+        "workflowRun": 50616216365,
+        "job": 156183525199,
+        "step": 9,
+        "conclusion": "success",
+        "scope": "loopback Chromium fixtures only"
+      }
     },
     {
       "id": "official-source-verification",
@@ -139,5 +146,10 @@
     "automaticPublication": false
   },
   "publicationAllowed": false,
-  "productionChanged": false
+  "productionChanged": false,
+  "integratedBrowserEvidence": {
+    "commit": "102ab3b603bfbf8e449dc20e3e27e0efb4194fba",
+    "foundationRun": 50616216392,
+    "browserRun": 50616216365
+  }
 }
