@@ -59,3 +59,23 @@ Evidence: 142 selected local tests passed, including the existing pinned Studio 
 - The ten checked-in draft visual assets reproduce from the original Fractions lesson and separately hashed original laboratory brief. Node packager builds a local classroom preview using trusted module files and the existing release inventory; SVGs are regenerated and compared, not blindly copied. Local preview server retains its existing default and serves custom preview directories only on loopback, with private/no-store response headers and SVG MIME support.
 - Run from repository root: `node scripts/build-learning-visual-preview.mjs`, then set `DOMISLINK_PREVIEW_DIR=dist-learning-visuals` and run `node src/course-preview-server.mjs` (PowerShell: `$env:DOMISLINK_PREVIEW_DIR = "dist-learning-visuals"`). The preview is not yet a downloadable/offline PWA; the next batch integrates it with the existing factory. No infrastructure or deployment changes.
 - Evidence: 197 selected local tests passed, including actual SVG generation, independent model values, malicious input rejection, reproducibility, exact lesson dependency in SQLite, hashed package and HTTP delivery. Local Chromium launch could not run because the installed wrapper lacks its binary; added a real headless Chromium activity/animation/mobile acceptance to the existing GitHub workflow using its installed browser. Do not claim browser acceptance until that run passes.
+
+
+## Batches 6–10 — V1 candidate checkpoint (2026-12-20)
+
+- Batch 6: integrated offline course and visual lab packaging, release inventories and ZIP export. Commit 5de3ebbd1a9b6f29818d92ee7c0d8c23a5adee5d.
+- Batch 7: scoped student progress API, D1 schema/repository, academic access, browser sync queue and education service discovery. Commit c96727776c9f7bbf01ff4edd172f19aeee1a4a5c. Adapters only; live identity, D1 and registry wiring unverified.
+- Batch 8: shared academy pathways and three draft packages: JSS1 fractions practice (25), mock (25), ATC remedial (20). Commit 95b6d4450d42fcac8f44a42c23098e469053fb7d. Export command: node scripts/export-academy-pilots.mjs HTTPS_ORIGIN NEW_OUTPUT_DIRECTORY --approved-public-assets. Explicit asset approval is required; this is not publication approval.
+- Batch 9: search navigation fix, lesson authorization on progress reads, sanitized repository errors and regression tests. Candidate code commit 3786955bf2982cf1ce6b411d875b2e692eb9607c. GitHub foundation run 50613516646 and browser run 50613516634 both completed successfully. Workflow success is not proof of live Cloudflare acceptance or every browser/device scenario.
+- Batch 10: this consolidation records the candidate, not a production release. Preserve feature branch and existing deployments. No new resources, paid providers, public release or database migration authorized by this checkpoint.
+
+### Outstanding release gates (blocking production promotion)
+
+1. Verify official curriculum sources and applicable requirements; retain original-practice labels and review status.
+2. Connect both academy runtimes to pinned shared modules; verify actual central SSO token validation, tenant membership, OneLink and registry entries.
+3. Validate D1 transaction/idempotency semantics on authorized existing staging infrastructure; reconcile local and remote revision semantics and enforce student role for student writes.
+4. Verify authorized Cloudflare staging bindings, scheduler and R2/D1 access. Test scoped PWA installation, offline recovery, cache headers and browser/device behavior for each pilot.
+5. Verify real AI provider execution only with explicit provider/spend authorization; deterministic local generation is not general-purpose AI generation.
+6. Record acceptance evidence and rollback target before any promotion. No public release or official result issuance without applicable approval.
+
+Resume from the feature branch, inspect current head and CI, resolve these gates in independently testable batches. Do not duplicate existing services. V1 status: construction checkpoint, release candidate pending hosted acceptance.
