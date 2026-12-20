@@ -43,3 +43,6 @@ jobs:
       - name: Visual lab browser acceptance
         if: matrix.recoverable == '0'
         run: node scripts/browser-visual-lab-acceptance.mjs
+      - name: Integrated academy package acceptance
+        if: matrix.recoverable == '0'
+        run: node scripts/browser-academy-pilot-acceptance.mjs
