@@ -1,0 +1,10 @@
+# Production readiness batches 4–7 — December 20, 2026
+
+- Batch 4: student-progress route requires active student role (429246c, 0d81900). Existing D1-shaped repository tested with actual SQLite transactions, replay, conflicting revisions, app/tenant/account isolation and rollback on failed write (251afb8). Foundation and browser runs 50616993567 and 50616993554 passed. This does not establish Cloudflare D1 semantics; live binding acceptance remains required.
+- Batch 5: config/deis-official-source-candidates.json (1c55df7) records official authority URLs, discovered date and review caveats. NERDC's September 2025 rollout announcement makes historical 2012 content insufficient as current JSS1 proof. No sources promoted to the executable verified registry, no official marks assigned, and instructor review remains pending.
+- Batch 6: no-verified-sources status prevents the shared daily checkpoint from advancing, while an independent instruction check can still run (13fd942, e8f961b). Foundation run 50617037058 passed; no live Cron activation or R2 changes.
+- Batch 7: existing educational-generation executor accepts an explicitly injected trusted generator. Studio DEIS v1 bridge currently accepts only the pinned zero-spend template contract. No verified general-purpose endpoint or spending authorization established; do not weaken the template response validator or invent a provider URL. Recover the canonical Studio provider execution contract and verify its credentials, authorization, budget, and draft-only output before wiring it.
+
+Batches 1–3 remain open: recover authorized Cloudflare staging configuration and actual academy/SSO consumer wiring. All production deployments unchanged. No new resources or data migrations; automatic publication disabled.
+
+Run npm test and npm run check at repository root. Recheck full CI at current head before staging. Live D1/R2, authorized reviewer verification, live scheduler, and actual Studio provider execution remain acceptance gates.
