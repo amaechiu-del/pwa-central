@@ -2,7 +2,7 @@ import {resolveStudentScope} from "./student-record-scope.js";
 import {createStudentProgressRepository} from "./student-progress-repository.js";
 const reply=(status,body)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 export function createStudentProgressHandler({db,appId,verifySession,resolveMembership,authorizeLesson,repositoryFactory=createStudentProgressRepository}){
- if(typeof authorizeLesson!=="function")throw Error("Lesson authorization required");
+ if(typeof authorizeLesson!=="function"||typeof resolveMembership!=="function")throw Error("Lesson authorization required");
  return async request=>{
  const url=new URL(request.url);
  if(url.pathname!=="/api/student/progress")return reply(404,{error:"not-found"});
@@ -10,7 +10,7 @@ export function createStudentProgressHandler({db,appId,verifySession,resolveMemb
  const credential=request.headers.get("Authorization");
  if(!credential||!/^Bearer [^\s]+$/.test(credential))return reply(401,{error:"unauthorized"});
  let scope;
- try{scope=await resolveStudentScope({credential:credential.slice(7),appId,tenantId:request.headers.get("X-Tenant-ID"),verifySession,resolveMembership});}
+ try{scope=await resolveStudentScope({credential:credential.slice(7),appId,tenantId:request.headers.get("X-Tenant-ID"),verifySession,resolveMembership:async input=>{const membership=await resolveMembership(input);if(membership?.role!=="student")throw Error("Student membership required");return membership;}});}
  catch{return reply(403,{error:"access-denied"});}
  let repo;
  try{repo=repositoryFactory(db,scope);}catch{return reply(503,{error:"unavailable"});}
