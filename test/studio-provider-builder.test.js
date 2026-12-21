@@ -114,3 +114,22 @@ test("pinned Studio quota + actual provider adapter + academy queue; generated o
  const {envelope}=await createStudioProviderEnvelope({job,...input(plan)});
  await assert.rejects(transport(envelope,context),/reservation required/);assert.equal(calls,6);
 });
+
+
+sqlTest("tampered provider output cannot enter the course assembly result store",async t=>{
+ const f=fixture(t);await f.seed(plan);
+ const run=executor(plan,async(e,c)=>{
+  const response=fake(e,c);
+  response.result.body="Changed after digest calculation";
+  return response;
+ });
+ assert.equal((await f.run(plan,run)).results[0].status,"review-required");
+ assert.equal(f.pending().length,0);
+ assert.equal((await f.run(plan,run)).results.length,0);
+});
+sqlTest("provider cannot elevate a draft to official or publishable content",async t=>{
+ const f=fixture(t);await f.seed(plan);
+ const run=executor(plan,async(e,c)=>fake(e,c,{publicationAllowed:true,officialClaimsAllowed:true}));
+ assert.equal((await f.run(plan,run)).results[0].status,"review-required");
+ assert.equal(f.pending().length,0);
+});
