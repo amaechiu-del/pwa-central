@@ -26,3 +26,18 @@ export async function assembleProviderCourse({job,syllabus,instructionVersion,re
  if(new TextEncoder().encode(JSON.stringify(draft)).length>250000)throw Error("Course exceeds result storage limit");
  return draft;
 }
+
+ // Register only in a trusted course lane. The host resolves the tenant-scoped
+ // database and verifies the exact job lease before supplying inputs.
+export function createProviderCourseExecutor({loadCourseInputs,authorizeCourseJob}={}){
+ if(typeof loadCourseInputs!=="function"||typeof authorizeCourseJob!=="function")throw Error("Trusted course adapters required");
+ return async(job,{signal,leaseToken}={})=>{
+  if(job?.executionAuthorized!==true||job.kind!=="course"||typeof leaseToken!=="string"||!leaseToken||signal?.aborted)throw Error("Course execution denied");
+  if(await authorizeCourseJob(structuredClone(job),leaseToken)!==true)throw Error("Course execution denied");
+  const inputs=await loadCourseInputs(structuredClone(job),leaseToken);
+  if(signal?.aborted)throw Error("Course execution aborted");
+  const draft=await assembleProviderCourse({...inputs,job});
+  if(signal?.aborted)throw Error("Course execution aborted");
+  return draft;
+ };
+}

@@ -12,3 +12,14 @@ const results=p.plan.jobs.filter(j=>["lesson","practiceQuestions","visualAids"].
 const input={job,syllabus:p.syllabus,instructionVersion:"v1",results};
 test("assemble scoped draft without publication",async()=>{const r=await assembleProviderCourse(input);assert.equal(r.modules.length,1);assert.equal(r.publicationAllowed,false);assert.equal(r.modules[0].lesson.content.body,"Fractions")});
 test("reject incomplete, modified or mismatched outputs",async()=>{await assert.rejects(assembleProviderCourse({...input,results:results.slice(1)}));for(const change of [{instructionVersion:"v2"},{publicationAllowed:true},{result:{body:"tampered"}}])await assert.rejects(assembleProviderCourse({...input,results:[{...results[0],...change},...results.slice(1)]}));});
+
+test("trusted course executor requires exact lease authorization",async()=>{
+ const {createProviderCourseExecutor}=await import("../src/provider-course-assembly.js");
+ let loads=0;
+ const execute=createProviderCourseExecutor({authorizeCourseJob:async(j,t)=>j.jobId===job.jobId&&t==="approved",loadCourseInputs:async()=>{loads++;return input}});
+ await assert.rejects(execute(job,{leaseToken:"wrong"}));
+ assert.equal(loads,0);
+ const draft=await execute(job,{leaseToken:"approved"});
+ assert.equal(draft.publicationAllowed,false);
+ assert.equal(loads,1);
+});
