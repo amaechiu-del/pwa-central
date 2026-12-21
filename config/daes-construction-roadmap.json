@@ -186,8 +186,25 @@
       "dependsOn": [
         "DAES-04"
       ],
-      "status": "pending",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "6b71afe2f66f193bd3d7ed573e7bdf9f89ced78d",
+        "changedFiles": [
+          "src/daes-design-state.js",
+          "src/daes-design-canvas.js",
+          "test/daes-design-state.test.js",
+          "docs/DAES_VISUAL_EDITOR.md"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Browser acceptance and AI Studio integration pending"
+        ],
+        "nextAction": "Layer inspector, drag controls and browser tests"
+      }
     },
     {
       "id": "DAES-09",
