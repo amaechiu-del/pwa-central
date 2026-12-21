@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "standard": "DAES",
+  "revision": "2026-12-21",
+  "productionPreserved": true,
+  "sharedRepository": "amaechiu-del/pwa-central",
+  "baselineCommit": "085bf42d2a08843df22a46561e89d2b2bd45bd90",
+  "relatedStandards": [
+    "DPAS",
+    "DEIS",
+    "DUIS"
+  ],
+  "tasks": [
+    {
+      "id": "DAES-01",
+      "title": "Adaptive shell",
+      "scope": "Render bottom navigation, rail, drawer, safe areas and responsive panels",
+      "dependsOn": [],
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-02",
+      "title": "Navigation and actions",
+      "scope": "Accessible routes, overflow, floating actions and back behavior",
+      "dependsOn": [
+        "DAES-01"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-03",
+      "title": "Gestures and sheets",
+      "scope": "Touch gestures, dialogs, focus restoration and keyboard alternatives",
+      "dependsOn": [
+        "DAES-02"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-04",
+      "title": "Split workspaces",
+      "scope": "Resizable panels, persisted non-sensitive layout and keyboard resizing",
+      "dependsOn": [
+        "DAES-01"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-05",
+      "title": "Command palette",
+      "scope": "Scoped search, keyboard shortcuts and authorized actions",
+      "dependsOn": [
+        "DAES-02"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-06",
+      "title": "Dashboard widgets",
+      "scope": "Movable widgets, accessible charts and scoped data adapters",
+      "dependsOn": [
+        "DAES-04"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-07",
+      "title": "Interactive learning",
+      "scope": "Object hotspots, contextual help, animations, drag and match exercises",
+      "dependsOn": [
+        "DAES-01"
+      ],
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-08",
+      "title": "Visual workflows",
+      "scope": "Canvas, layers, undo/redo, typed workflow graph and validation",
+      "dependsOn": [
+        "DAES-04"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-09",
+      "title": "Contextual AI",
+      "scope": "Scoped workspace context, explicit actions and provider quotas",
+      "dependsOn": [
+        "DAES-05",
+        "DAES-08"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-10",
+      "title": "Voice",
+      "scope": "Permission-aware dictation and narration with text alternatives",
+      "dependsOn": [
+        "DAES-09"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-11",
+      "title": "Offline recovery",
+      "scope": "Reuse DPAS service worker, scoped storage, conflict and logout handling",
+      "dependsOn": [
+        "DAES-01"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-12",
+      "title": "Activity centre",
+      "scope": "Central notification adapters, read state and permission checks",
+      "dependsOn": [
+        "DAES-02"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-13",
+      "title": "Biometrics",
+      "scope": "Reuse Central SSO WebAuthn; no local credential store",
+      "dependsOn": [
+        "DAES-01"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-14",
+      "title": "Device capture",
+      "scope": "Feature-detected camera, microphone, QR and document capture",
+      "dependsOn": [
+        "DAES-03"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-15",
+      "title": "Install and share",
+      "scope": "Manifest, shortcuts, install UX and supported share APIs",
+      "dependsOn": [
+        "DAES-11"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-16",
+      "title": "Design system",
+      "scope": "Tokens, themes, typography, contrast and reduced motion",
+      "dependsOn": [],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-17",
+      "title": "3D learning",
+      "scope": "Bounded training-only scenes and accessible 2D fallback",
+      "dependsOn": [
+        "DAES-07"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-18",
+      "title": "GUI generation",
+      "scope": "Validated declarative component specifications, no arbitrary executable code",
+      "dependsOn": [
+        "DAES-08",
+        "DAES-16"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-19",
+      "title": "OneLink launcher",
+      "scope": "Registry-backed navigation and central identity",
+      "dependsOn": [
+        "DAES-02",
+        "DAES-13"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    },
+    {
+      "id": "DAES-20",
+      "title": "Acceptance and rollout",
+      "scope": "Browser/device tests, tenant isolation, staging evidence and authorized promotion",
+      "dependsOn": [
+        "DAES-01",
+        "DAES-02",
+        "DAES-03",
+        "DAES-04",
+        "DAES-05",
+        "DAES-06",
+        "DAES-07",
+        "DAES-08",
+        "DAES-09",
+        "DAES-10",
+        "DAES-11",
+        "DAES-12",
+        "DAES-13",
+        "DAES-14",
+        "DAES-15",
+        "DAES-16",
+        "DAES-17",
+        "DAES-18",
+        "DAES-19"
+      ],
+      "status": "pending",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+    }
+  ],
+  "targets": [
+    "AI Studio",
+    "Virtual High School",
+    "Aviation Academy",
+    "FlightSim",
+    "DABO",
+    "Church",
+    "Linkups",
+    "Store",
+    "SellNow",
+    "WhatsApp Business OS",
+    "OneLink",
+    "Central Control Centre"
+  ],
+  "parallelWaves": [
+    [
+      "DAES-01",
+      "DAES-16"
+    ],
+    [
+      "DAES-02",
+      "DAES-04",
+      "DAES-07",
+      "DAES-11",
+      "DAES-13"
+    ],
+    [
+      "DAES-03",
+      "DAES-05",
+      "DAES-06",
+      "DAES-08",
+      "DAES-12",
+      "DAES-15",
+      "DAES-17",
+      "DAES-19"
+    ],
+    [
+      "DAES-09",
+      "DAES-14",
+      "DAES-18"
+    ],
+    [
+      "DAES-10"
+    ],
+    [
+      "DAES-20"
+    ]
+  ],
+  "evidencePolicy": {
+    "required": [
+      "repository",
+      "branch",
+      "commit",
+      "changedFiles",
+      "testResults",
+      "ciRun",
+      "blockers",
+      "nextAction"
+    ],
+    "hostedAcceptanceRequired": true,
+    "productionApprovalRequired": true,
+    "noNewInfrastructureWithoutApproval": true
+  }
+}
