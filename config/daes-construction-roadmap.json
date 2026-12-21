@@ -191,19 +191,19 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "6b71afe2f66f193bd3d7ed573e7bdf9f89ced78d",
+        "commit": "c04225a2b65a1426df4b90c8ee7c612b85e87827",
         "changedFiles": [
-          "src/daes-design-state.js",
-          "src/daes-design-canvas.js",
-          "test/daes-design-state.test.js",
-          "docs/DAES_VISUAL_EDITOR.md"
+          "src/daes-design-position.js",
+          "src/daes-design-inspector.js",
+          "test/daes-design-position.test.js",
+          "docs/DAES_EDITOR_INSPECTOR.md"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
-          "Browser acceptance and AI Studio integration pending"
+          "Pointer dragging, browser and consumer acceptance pending"
         ],
-        "nextAction": "Layer inspector, drag controls and browser tests"
+        "nextAction": "Compose canvas and inspector, test browser and integrate AI Studio"
       }
     },
     {
