@@ -90,8 +90,23 @@
       "dependsOn": [
         "DAES-01"
       ],
-      "status": "pending",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "5c68be27ff7e2edfffbefbd213e40098a458d64f",
+        "changedFiles": [
+          "src/daes-split-pane.js",
+          "test/daes-split-pane.test.js"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Browser and consumer acceptance pending"
+        ],
+        "nextAction": "Render accessible drag handles"
+      }
     },
     {
       "id": "DAES-05",
@@ -105,17 +120,16 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "c80f07eee1bbdff80d87ffc38de7c200ade0e0d3",
+        "commit": "7e139418445c61a7d7bcae42a3d7dc9f0aa3ec6b",
         "changedFiles": [
-          "src/daes-command-search.js",
-          "test/daes-command-search.test.js"
+          "src/daes-command-palette.js"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
-          "Consumer integration and browser acceptance pending"
+          "Browser and consumer acceptance pending"
         ],
-        "nextAction": "Render command palette and authorize execution"
+        "nextAction": "Browser test and host authorization integration"
       }
     },
     {
@@ -125,8 +139,22 @@
       "dependsOn": [
         "DAES-04"
       ],
-      "status": "pending",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "7e139418445c61a7d7bcae42a3d7dc9f0aa3ec6b",
+        "changedFiles": [
+          "src/daes-dashboard-order.js"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Browser and consumer acceptance pending"
+        ],
+        "nextAction": "Render widgets and keyboard reorder controls"
+      }
     },
     {
       "id": "DAES-07",
@@ -136,7 +164,21 @@
         "DAES-01"
       ],
       "status": "partial-committed",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "7e139418445c61a7d7bcae42a3d7dc9f0aa3ec6b",
+        "changedFiles": [
+          "src/daes-matching.js"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Browser and consumer acceptance pending"
+        ],
+        "nextAction": "Render touch and keyboard matching"
+      }
     },
     {
       "id": "DAES-08",
