@@ -10,6 +10,7 @@ explanation.setAttribute("role","status");explanation.setAttribute("aria-live","
 graphic.after(explanation);
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 let pinned=false;
+let pinnedDetail=null;
 let entries=[],selected,descriptor,values={},animationFrame=null,lastTime=null,startProgress=0;
 function stop(){
  if(animationFrame!==null)cancelAnimationFrame(animationFrame);
@@ -29,7 +30,7 @@ function updateGraphic(){
  root.addEventListener("pointerenter",()=>{if(!pinned)explanation.textContent=summary()});
  root.addEventListener("pointerleave",()=>{if(!pinned)explanation.textContent="Point at or select the diagram to explore it."});
  root.addEventListener("focus",()=>{explanation.textContent=summary()});
- const toggle=()=>{pinned=!pinned;explanation.textContent=pinned?summary():"Point at or select the diagram to explore it.";root.setAttribute("aria-pressed",String(pinned));};
+ const toggle=()=>{pinned=!pinned;pinnedDetail=null;explanation.textContent=pinned?summary():"Point at or select the diagram to explore it.";root.setAttribute("aria-pressed",String(pinned));};
  root.setAttribute("aria-pressed",String(pinned));
  root.addEventListener("click",toggle);
  root.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
@@ -39,16 +40,16 @@ function updateGraphic(){
    const counts=[values.denominator,values.denominator*values.scale];
    segments.forEach((segment,i)=>{
      const bar=i<counts[0]?0:1,part=bar===0?i:i-counts[0],den=counts[bar],num=values.numerator*(bar===0?1:values.scale);
-     const detail="Part "+(part+1)+" of "+den+": one "+den+"th of the whole; "+(part<num?"shaded":"unshaded")+".";
+     const detail="Part "+(part+1)+" of "+den+": 1/"+den+" of the whole; "+(part<num?"shaded":"unshaded")+".";
      segment.setAttribute("tabindex","0");segment.setAttribute("role","button");segment.setAttribute("aria-label",detail);segment.style.cursor="pointer";
      const reveal=e=>{e.stopPropagation();explanation.textContent=detail;};
      segment.addEventListener("pointerenter",reveal);segment.addEventListener("focus",reveal);
-     segment.addEventListener("click",e=>{pinned=true;reveal(e)});
-     segment.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pinned=true;reveal(e)}});
+     segment.addEventListener("click",e=>{pinned=true;pinnedDetail=detail;reveal(e)});
+     segment.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pinned=true;pinnedDetail=detail;reveal(e)}});
    });
  }
  graphic.replaceChildren(root);
- if(pinned)explanation.textContent=summary();
+ if(pinned)explanation.textContent=pinnedDetail??summary();
 }
 function render(){
  try{
@@ -67,12 +68,12 @@ function render(){
  }
 }
 function reset(){
- stop();values={...selected.parameters};progress.value="100";
+ stop();pinned=false;pinnedDetail=null;values={...selected.parameters};progress.value="100";
  for(const c of descriptor.controls){$("control-"+c.key).value=String(values[c.key]);}
  render();
 }
 function show(index){
- stop();pinned=false;explanation.textContent="Point at or select the diagram to explore it.";selected=entries[index];descriptor=getLearningModel(selected.modelId);
+ stop();pinned=false;pinnedDetail=null;explanation.textContent="Point at or select the diagram to explore it.";selected=entries[index];descriptor=getLearningModel(selected.modelId);
  $("lab-title").textContent=descriptor.title;
  $("lab-description").textContent=selected.description;
  $("lab-objective").textContent=selected.objective;
@@ -89,7 +90,7 @@ function show(index){
    }else{
      input.type="number";input.min=String(c.min);input.max=String(c.max);input.step=String(c.step);
    }
-   input.addEventListener("input",()=>{stop();values[c.key]=c.kind==="select"?input.value:input.value===""?NaN:Number(input.value);render();});
+   input.addEventListener("input",()=>{stop();pinned=false;pinnedDetail=null;values[c.key]=c.kind==="select"?input.value:input.value===""?NaN:Number(input.value);render();});
    row.append(label,input);controls.append(row);
  }
  $("activity").hidden=false;reset();
