@@ -191,18 +191,21 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "9e7e4348aaec79ff1ed4fd6a7bde1c1cb36de01a",
+        "commit": "0a13e07cc8ada5ef0429abb148c1ae89afa23772",
         "changedFiles": [
+          "src/daes-design-state.js",
           "src/daes-design-canvas.js",
+          "src/daes-design-inspector.js",
           "src/daes-editor-workspace.js",
-          "docs/DAES_POINTER_EDITING.md"
+          "test/daes-design-style.test.js",
+          "docs/DAES_DESIGN_STYLES.md"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
-          "Dedicated pointer browser tests and consumer integration pending"
+          "Browser acceptance and consumer integration pending"
         ],
-        "nextAction": "Test pointer cancellation and history, then add scoped persistence"
+        "nextAction": "Test styles, clipping and pointer behavior; add resize controls"
       }
     },
     {
