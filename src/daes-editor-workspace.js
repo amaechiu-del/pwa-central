@@ -4,7 +4,7 @@ import {mountDesignInspector} from "./daes-design-inspector.js";
 export function mountEditorWorkspace(container,{initial=[],onChange=()=>{}}={}){
  const state=createDesignState(initial),doc=container.ownerDocument,root=doc.createElement("section"),toolbar=doc.createElement("div"),canvasHost=doc.createElement("div"),inspectorHost=doc.createElement("aside");
  root.className="daes-editor";toolbar.className="daes-editor-toolbar";canvasHost.className="daes-editor-canvas";inspectorHost.className="daes-editor-inspector";root.append(toolbar,canvasHost,inspectorHost);container.append(root);
- let inspector;const canvas=mountDesignCanvas(canvasHost,{state,onSelect:()=>inspector.refresh()});
+ let inspector;const canvas=mountDesignCanvas(canvasHost,{state,onSelect:()=>inspector.refresh(),onChange:()=>{inspector.refresh();onChange(state.snapshot())}});
  function changed(){canvas.render();onChange(state.snapshot())}
  inspector=mountDesignInspector(inspectorHost,{state,onChange:changed});
  let sequence=0;
