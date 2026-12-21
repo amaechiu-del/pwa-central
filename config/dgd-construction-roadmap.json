@@ -98,11 +98,10 @@
       "status": "partial-committed",
       "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
       "changedFiles": [
-        "src/dgd-project-recovery.js",
-        "test/dgd-project-recovery.test.js",
-        "docs/DGD_PROJECT_RECOVERY.md"
+        "src/dgd-creative-workspace.js",
+        "docs/DGD_PROJECT_CONTROLS.md"
       ],
-      "nextAction": "Integrate authorized host storage, cross-tab locking, recovery UI and logout cleanup"
+      "nextAction": "Browser-test save/open, implement cross-tab locking and authorized host lifecycle"
     },
     {
       "id": "DGD-14",
