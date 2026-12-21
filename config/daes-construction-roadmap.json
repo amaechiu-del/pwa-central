@@ -17,7 +17,23 @@
       "scope": "Render bottom navigation, rail, drawer, safe areas and responsive panels",
       "dependsOn": [],
       "status": "partial-committed",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "49a969bea534a4231b342da4b93edca9eaf2c956",
+        "changedFiles": [
+          "src/adaptive-shell.js",
+          "src/adaptive-shell.css",
+          "docs/DAES_WAVE_01_SHELL.md"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Browser acceptance and consumer integration pending"
+        ],
+        "nextAction": "Add browser acceptance and integrate existing consumer"
+      }
     },
     {
       "id": "DAES-02",
@@ -165,8 +181,24 @@
       "title": "Design system",
       "scope": "Tokens, themes, typography, contrast and reduced motion",
       "dependsOn": [],
-      "status": "pending",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "49a969bea534a4231b342da4b93edca9eaf2c956",
+        "changedFiles": [
+          "src/adaptive-shell.js",
+          "src/adaptive-shell.css",
+          "docs/DAES_WAVE_01_SHELL.md"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Browser acceptance and consumer integration pending"
+        ],
+        "nextAction": "Expand reusable design tokens and component styles"
+      }
     },
     {
       "id": "DAES-17",
