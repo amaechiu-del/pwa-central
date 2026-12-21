@@ -9,7 +9,12 @@
       "id": "DGD-01",
       "title": "AI editable design",
       "status": "partial-committed",
-      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
+      "nextAction": "Browser test creative workspace and integrate authorized Studio host",
+      "changedFiles": [
+        "src/dgd-creative-workspace.js",
+        "docs/DGD_CREATIVE_WORKSPACE.md"
+      ]
     },
     {
       "id": "DGD-02",
@@ -45,7 +50,12 @@
       "id": "DGD-07",
       "title": "Marketing designs",
       "status": "partial-committed",
-      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
+      "nextAction": "Browser test creative workspace and integrate authorized Studio host",
+      "changedFiles": [
+        "src/dgd-creative-workspace.js",
+        "docs/DGD_CREATIVE_WORKSPACE.md"
+      ]
     },
     {
       "id": "DGD-08",
@@ -87,7 +97,12 @@
       "id": "DGD-14",
       "title": "Export formats",
       "status": "partial-committed",
-      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
+      "nextAction": "Browser test creative workspace and integrate authorized Studio host",
+      "changedFiles": [
+        "src/dgd-creative-workspace.js",
+        "docs/DGD_CREATIVE_WORKSPACE.md"
+      ]
     },
     {
       "id": "DGD-15",

@@ -1,0 +1,2 @@
+# Creative workspace candidate
+Mount mountGraphicsDesigner with DAES styles, authorized initial layers and host confirmation callback. Template replacement and admitted AI draft replacement require confirmation and reset local edit history. SVG download uses a local Blob URL; no network or provider call. Host must implement tenant authorization and persistence. Dedicated browser tests and Studio integration pending.
