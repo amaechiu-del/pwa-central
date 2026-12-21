@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createLocalAcademyDraftPlan} from "../src/local-academy-draft-plan.js";
+import {assembleCourseVisuals} from "../src/provider-course-visuals.js";
+const p=createLocalAcademyDraftPlan({academy:"high-school",courseId:"math",authorityId:"NERDC",qualification:"JSS1",subject:"Mathematics",country:"NG",currentTopics:[{id:"fractions",title:"Fractions",objectives:["Compare fractions"]}]});
+const job={...p.plan.jobs.find(j=>j.kind==="course"),executionAuthorized:true};
+const course={artifactId:job.artifactId,source:p.syllabus.source,instructionVersion:"v1",reviewStatus:"pending",publicationAllowed:false,modules:[{topicId:"fractions",lesson:{artifactId:p.plan.jobs.find(j=>j.kind==="lesson").artifactId}}]};
+const visual={id:"bars",modelId:"equivalent-fractions",objective:"Compare fractions",description:"Compare equal bars",altText:"One half and two quarters",parameters:{numerator:1,denominator:2,scale:2}};
+const input={job,syllabus:p.syllabus,instructionVersion:"v1",course,selections:[{topicId:"fractions",visuals:[visual]}]};
+test("reuse fixed graphics for scoped course",()=>{const r=assembleCourseVisuals(input);assert.equal(r.publicationAllowed,false);assert.match(r.drafts[0].aids[0].svg,/<svg/);});
+test("reject unknown model and objective",()=>{for(const v of [{...visual,modelId:"arbitrary-code"},{...visual,objective:"Unrelated"}])assert.throws(()=>assembleCourseVisuals({...input,selections:[{topicId:"fractions",visuals:[v]}]}));});
