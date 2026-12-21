@@ -24,10 +24,13 @@ export function createCurriculumRevisionProcessor({store,queue,loadScope,normali
       }});
       return {...change,status:"failed",phase:status,reviewStatus:"pending",publicationAllowed:false};
     };
+    if(!previous&&source.baselineSha256&&source.baselineSha256!==metadata.sha256)return pending("approved-baseline-required");
     if(previous&&previous.sha256!==metadata.sha256&&!baseline)return pending("baseline-required");
     let scope;
     try{scope=await loadScope(structuredClone(source));}catch{return pending("scope-required");}
     if(!scope||scope.authorityId!==source.authorityId||
+       (source.scope&&(["country","qualification","subject"].some(key=>source.scope[key]!==scope[key])||
+        !Array.isArray(scope.courses)||scope.courses.some(course=>course?.academy!==source.scope.academy)))||
        (Array.isArray(scope.artifacts)===Array.isArray(scope.courses))||
        (Array.isArray(scope.artifacts)&&scope.artifacts.length>500)||
        (Array.isArray(scope.courses)&&scope.courses.length>100))

@@ -108,3 +108,17 @@ test("unmapped source topic remains pending, never advances checkpoint",async()=
  f.change({topics:[{id:"fractions",title:"Fractions"},{id:"geometry",title:"Geometry"}]});
  const r=await run();assert.equal(r.results[0].phase,"impact-analysis-required");assert.equal(await f.store.latest("math"),null);assert.equal(f.jobs.size,0);
 });
+
+test("reviewed baseline drift and cross-academy scope remain pending",async()=>{
+ const f=fixture();
+ const scoped={...registry[0],baselineSha256:"a".repeat(64),scope:{academy:"high-school",country:"NG",qualification:"JSS1",subject:"Mathematics"}};
+ const loadScope=async()=>({authorityId:"NERDC",country:"NG",qualification:"JSS1",subject:"Mathematics",
+ courses:[{academy:"aviation-academy",courseId:"wrong",topicIds:null}]});
+ const run=source=>runCurriculumUpdates({...f.options,registry:[source],revisionProcessor:createCurriculumRevisionProcessor({store:f.store,queue:f.queue,loadScope})});
+ assert.equal((await run(scoped)).results[0].phase,"approved-baseline-required");
+ assert.equal(await f.store.latest("math"),null);
+ const {retrieveSnapshot}=await import("../src/source-snapshot.js");
+ const snap=await retrieveSnapshot({...f.options,sourceId:"math"});
+ assert.equal((await run({...scoped,baselineSha256:snap.metadata.sha256})).results[0].phase,"scope-required");
+ assert.equal(await f.store.latest("math"),null);assert.equal(f.jobs.size,0);
+});

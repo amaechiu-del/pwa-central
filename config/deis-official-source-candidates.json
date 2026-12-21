@@ -18,7 +18,8 @@
       "verifiedAt": null,
       "sha256": null,
       "officialRequirements": null,
-      "publicationAllowed": false
+      "publicationAllowed": false,
+      "admissionRole": "discovery-only"
     },
     {
       "id": "nerdc-math-2012",
@@ -34,7 +35,8 @@
       "verifiedAt": null,
       "sha256": null,
       "officialRequirements": null,
-      "publicationAllowed": false
+      "publicationAllowed": false,
+      "admissionRole": "historical-only"
     },
     {
       "id": "ncaa-personnel-licensing",
@@ -50,7 +52,8 @@
       "verifiedAt": null,
       "sha256": null,
       "officialRequirements": null,
-      "publicationAllowed": false
+      "publicationAllowed": false,
+      "admissionRole": "discovery-only"
     },
     {
       "id": "waec-ghana-maths",
@@ -66,7 +69,8 @@
       "verifiedAt": null,
       "sha256": null,
       "officialRequirements": null,
-      "publicationAllowed": false
+      "publicationAllowed": false,
+      "admissionRole": "discovery-only"
     },
     {
       "id": "icao-personnel-training",
@@ -82,7 +86,112 @@
       "verifiedAt": null,
       "sha256": null,
       "officialRequirements": null,
-      "publicationAllowed": false
+      "publicationAllowed": false,
+      "admissionRole": "discovery-only"
+    },
+    {
+      "status": "candidate",
+      "discoveredAt": "2026-12-21",
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "sha256": null,
+      "officialRequirements": null,
+      "publicationAllowed": false,
+      "id": "nerdc-revised-bec",
+      "authorityId": "NERDC",
+      "region": "Nigeria",
+      "url": "https://www.nerdc.gov.ng/content_manager/new_curriculum_home.html",
+      "documentType": "revised basic education curriculum landing page",
+      "documentDate": null,
+      "admissionRole": "discovery-only",
+      "notes": "Official landing page links revised JSS1 portal; full applicable mathematics curriculum still required."
+    },
+    {
+      "status": "candidate",
+      "discoveredAt": "2026-12-21",
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "sha256": null,
+      "officialRequirements": null,
+      "publicationAllowed": false,
+      "id": "nerdc-jss1-portal",
+      "authorityId": "NERDC",
+      "region": "Nigeria",
+      "url": "https://lmis.nerdcportals.com.ng/jss_1",
+      "documentType": "linked JSS1 curriculum portal",
+      "documentDate": null,
+      "admissionRole": "discovery-only",
+      "notes": "Linked from NERDC landing page; full document could not be retrieved during discovery."
+    },
+    {
+      "status": "candidate",
+      "discoveredAt": "2026-12-21",
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "sha256": null,
+      "officialRequirements": null,
+      "publicationAllowed": false,
+      "id": "ncaa-part2-gazette-2023",
+      "authorityId": "NCAA-NG",
+      "region": "Nigeria",
+      "url": "https://ncaa.gov.ng/media/mvmk433o/nigcars-part-2-personnel-licensing.pdf",
+      "documentType": "NIGCARs Part 2 personnel licensing gazette",
+      "documentDate": "2023-08-11",
+      "admissionRole": "reviewable-document",
+      "allowedScope": {
+        "academy": "aviation-academy",
+        "country": "NG",
+        "levels": [
+          "PPL",
+          "CPL",
+          "ATPL",
+          "ATC",
+          "FI",
+          "dispatcher"
+        ]
+      },
+      "notes": "Official gazette linked from NCAA Part 2 index. Confirm amendments and exact applicable qualification and training subject; bytes not archived or reviewed."
+    },
+    {
+      "status": "candidate",
+      "discoveredAt": "2026-12-21",
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "sha256": null,
+      "officialRequirements": null,
+      "publicationAllowed": false,
+      "id": "faa-private-airplane-acs-6c",
+      "authorityId": "FAA",
+      "region": "International Aviation",
+      "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+      "documentType": "Private Pilot Airplane Airman Certification Standards FAA-S-ACS-6C",
+      "documentDate": "2024-05-31",
+      "admissionRole": "reviewable-document",
+      "allowedScope": {
+        "academy": "aviation-academy",
+        "country": "US",
+        "levels": [
+          "PPL"
+        ]
+      },
+      "notes": "FAA ACS index identifies effective date. Confirm supersession, applicability and exact approved bytes before monitoring; not a Nigerian syllabus."
+    },
+    {
+      "status": "candidate",
+      "discoveredAt": "2026-12-21",
+      "verifiedBy": null,
+      "verifiedAt": null,
+      "sha256": null,
+      "officialRequirements": null,
+      "publicationAllowed": false,
+      "id": "easa-aircrew-easy-access",
+      "authorityId": "EASA",
+      "region": "International Aviation",
+      "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-aircrew",
+      "documentType": "Easy Access Rules for Aircrew publication landing page",
+      "documentDate": "2026-11-24",
+      "admissionRole": "discovery-only",
+      "notes": "October 2026 publication with replacement PDF/XML noted on 24 November. Confirm subsequent rules and exact applicable document before admission."
     }
   ]
 }
