@@ -79,3 +79,35 @@ Evidence: 142 selected local tests passed, including the existing pinned Studio 
 6. Record acceptance evidence and rollback target before any promotion. No public release or official result issuance without applicable approval.
 
 Resume from the feature branch, inspect current head and CI, resolve these gates in independently testable batches. Do not duplicate existing services. V1 status: construction checkpoint, release candidate pending hosted acceptance.
+
+## Cross-academy scoped regeneration — 2026-12-21
+
+The existing revision processor accepts a trusted `loadScope` response with
+either legacy `artifacts` or `courses` (never both). Course blueprints are
+`{academy, courseId, topicIds}`; topicIds=null means all syllabus topics,
+while an explicit array selects stable IDs. The existing Academy pathway
+registry verifies the academy/authority/level combination. The graph uses
+source/academy/course/kind/topic IDs, and produces the seven existing artifact
+kinds: syllabus, course, lesson, practice questions, visual aids, mock exam and
+PWA. Per-topic branches fan out independently; changed topics regenerate their
+lesson/questions/visuals and the affected course aggregates only. New topics
+enter all-topic selections; removed topics remain in the impact graph and
+retain the queue's mandatory removal review. An unmapped topic or oversized
+graph leaves the source checkpoint pending. Blueprint changes without source
+changes are not a curriculum revision; use the separately authorized
+instruction/configuration revision path.
+
+Persisted jobs carry academyScope (target repo, course, pathway, topic IDs).
+The scoped generation adapter requires the exact source hash, source ID and
+artifact scope, narrows prompt inputs and rejects removal-review jobs or
+unverified requirements. The existing Studio bridge checks exact course/module/
+topic for scoped requests and rejects dropping scope metadata in its trusted
+job loader. Studio v1 still supports only lesson/questions/illustration;
+other kinds remain on the existing lanes. Topic IDs must satisfy the existing
+Studio v1 identifier restrictions. These are trusted internal graph/loader
+contracts, not tenant authorization or a public generation endpoint. A real
+executor must resolve unchanged aggregate inputs from reviewed previous
+artifact versions; this planning batch does not establish that runtime
+integration or enable any provider. Source monitoring, execution and
+publication gates remain disabled/unchanged; no official source, D1 or R2
+verification and no hosted deployment is implied.

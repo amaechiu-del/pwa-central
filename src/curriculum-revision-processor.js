@@ -1,6 +1,7 @@
 import {extractVerifiedSnapshot} from "./document-snapshot-routing.js";
 import {createSyllabusDraft} from "./syllabus-draft.js";
 import {createCurriculumRegeneration} from "./curriculum-regeneration.js";
+import {createAcademyCurriculumRegeneration} from "./academy-curriculum-graph.js";
 
 // Trusted host supplies source-scoped syllabus/graph metadata and, for unstructured
 // documents, a normalizer. Source document content is never instruction authority.
@@ -26,7 +27,10 @@ export function createCurriculumRevisionProcessor({store,queue,loadScope,normali
     if(previous&&previous.sha256!==metadata.sha256&&!baseline)return pending("baseline-required");
     let scope;
     try{scope=await loadScope(structuredClone(source));}catch{return pending("scope-required");}
-    if(!scope||scope.authorityId!==source.authorityId||!Array.isArray(scope.artifacts)||scope.artifacts.length>500)
+    if(!scope||scope.authorityId!==source.authorityId||
+       (Array.isArray(scope.artifacts)===Array.isArray(scope.courses))||
+       (Array.isArray(scope.artifacts)&&scope.artifacts.length>500)||
+       (Array.isArray(scope.courses)&&scope.courses.length>100))
       return pending("scope-required");
     let extracted;
     try{extracted=await extractVerifiedSnapshot(snapshot,documentOptions);}
@@ -50,10 +54,12 @@ export function createCurriculumRevisionProcessor({store,queue,loadScope,normali
        return pending("baseline-review-required");
     // Exact content hash versions, stable artifact IDs; initial scope has empty baseline.
     let plan;
-    try{plan=createCurriculumRegeneration({
-      previous:baseline??{sourceId:source.id,version:"initial",items:[]},current:syllabus,
-      artifacts:scope.artifacts
-    });}catch{return pending("impact-analysis-required");}
+    try{
+      const previousSyllabus=baseline??{sourceId:source.id,version:"initial",items:[]};
+      plan=Array.isArray(scope.courses)
+        ?createAcademyCurriculumRegeneration({previous:previousSyllabus,current:syllabus,courses:scope.courses})
+        :createCurriculumRegeneration({previous:previousSyllabus,current:syllabus,artifacts:scope.artifacts});
+    }catch{return pending("impact-analysis-required");}
     // Stage bytes + normalized syllabus BEFORE queue. Promote checkpoint only
     // AFTER idempotent queue write. A retry after either failure is safe under
     // the existing durable exclusive monitor lease.

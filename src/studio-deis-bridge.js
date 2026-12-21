@@ -33,6 +33,14 @@ export async function createStudioDraftEnvelope({request,courseId,moduleId,topic
      !nonempty(request.input?.instructionVersion,128)||
      !id.test(courseId??"")||!id.test(moduleId??"")||!nonempty(topic,250)||
      !["optional","single","independent"].includes(reviewMode))throw Error("Invalid DEIS draft request");
+  const scope=request.input.academyScope;
+  if(scope!==undefined){
+    const topics=request.input.topics;
+    if(scope.courseId!==courseId||!Array.isArray(scope.topicIds)||scope.topicIds.length!==1||
+       scope.topicIds[0]!==moduleId||!Array.isArray(topics)||topics.length!==1||
+       topics[0]?.id!==moduleId||topics[0]?.title!==topic||scope.removedTopicIds?.length!==0)
+      throw Error("Academy artifact scope mismatch");
+  }
   const count=kind==="questions"?request.input.questionCount:1;
   if(!Number.isSafeInteger(count)||count<1||count>50)throw Error("Studio v1 question limit");
   let content;
@@ -89,6 +97,7 @@ export async function runStudioDraft({transport,signal,...input}){
   // Studio review options are never interpreted as DEIS publication approval.
   return {schemaVersion:1,requestId:request.requestId,studioRequestId:envelope.requestId,
     artifactId:request.input.artifactId,source:request.input.source,
+    ...(request.input.academyScope?{academyScope:structuredClone(request.input.academyScope)}:{}),
     instructionVersion:request.input.instructionVersion,engine:m.engine,
     result,officialRequirements:null,officialExamMaterial:false,reviewRequired:true,
     reviewStatus:"pending",publicationAllowed:false};
@@ -103,7 +112,9 @@ export function createStudioBuilderExecutor({loadDraftRequest,transport}){
     const input=await loadDraftRequest(structuredClone(job));
     const r=input?.request;
     if(r?.taskType!=="deis."+job.kind+".generate"||r.input?.artifactId!==job.artifactId||
-       r.input?.revision!==job.targetVersion||r.input?.source?.sourceId!==job.sourceId)
+       r.input?.revision!==job.targetVersion||r.input?.source?.sourceId!==job.sourceId||
+       (job.academyScope!==undefined&&(job.requiresRemovalReview!==false||
+        JSON.stringify(r.input?.academyScope)!==JSON.stringify(job.academyScope))))
       throw Error("Studio job scope mismatch");
     return runStudioDraft({...input,transport,signal});
   };

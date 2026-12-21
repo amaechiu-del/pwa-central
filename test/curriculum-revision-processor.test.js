@@ -87,3 +87,24 @@ test("daily lease completes only after curriculum and instruction success",async
  await runScheduledCurriculumCheck({...opts,checkInstructions:async()=>({status:"completed"})});
  assert.equal(checkpoint,1);
 });
+
+test("trusted academy blueprint path queues seven artifact types, preserves unrelated lesson and provenance",async()=>{
+ const f=fixture();
+ const loadScope=async()=>({authorityId:"NERDC",country:"NG",qualification:"JSS1",subject:"Mathematics",
+  courses:[{academy:"high-school",courseId:"math-all",topicIds:null}]});
+ const run=()=>runCurriculumUpdates({...f.options,revisionProcessor:createCurriculumRevisionProcessor({store:f.store,queue:f.queue,loadScope})});
+ f.change({topics:[{id:"fractions",title:"Fractions"},{id:"geometry",title:"Geometry"}]});
+ let r=await run();assert.equal(r.results[0].affectedJobs,10);
+ const first=await f.store.latest("math"),stored=await f.store.readRevision("math",first.sha256);
+ assert.equal(stored.draft.plan.jobs[0].academyScope.courseId,"math-all");
+ f.change({topics:[{id:"fractions",title:"Compare fractions"},{id:"geometry",title:"Geometry"}]});
+ r=await run();assert.equal(r.results[0].affectedJobs,7);
+ assert.equal(f.jobs.size,17);
+});
+test("unmapped source topic remains pending, never advances checkpoint",async()=>{
+ const f=fixture();const loadScope=async()=>({authorityId:"NERDC",country:"NG",qualification:"JSS1",subject:"Mathematics",
+  courses:[{academy:"high-school",courseId:"math-fractions",topicIds:["fractions"]}]});
+ const run=()=>runCurriculumUpdates({...f.options,revisionProcessor:createCurriculumRevisionProcessor({store:f.store,queue:f.queue,loadScope})});
+ f.change({topics:[{id:"fractions",title:"Fractions"},{id:"geometry",title:"Geometry"}]});
+ const r=await run();assert.equal(r.results[0].phase,"impact-analysis-required");assert.equal(await f.store.latest("math"),null);assert.equal(f.jobs.size,0);
+});
