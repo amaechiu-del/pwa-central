@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {createDesignState} from "../src/daes-design-state.js";
+test("ellipse styles are bounded and undoable",()=>{const s=createDesignState([{id:"e",kind:"ellipse",label:"Ellipse",x:0,y:0,width:100,height:50}]);s.update("e",{fill:"#123456",fontSize:24});assert.equal(s.snapshot()[0].fill,"#123456");assert.throws(()=>s.update("e",{fill:"url(https://example.invalid)"}));assert.throws(()=>s.update("e",{fontSize:1000}));s.undo();assert.equal(s.snapshot()[0].fontSize,16)});

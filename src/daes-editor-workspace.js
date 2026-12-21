@@ -8,6 +8,6 @@ export function mountEditorWorkspace(container,{initial=[],onChange=()=>{}}={}){
  function changed(){canvas.render();onChange(state.snapshot())}
  inspector=mountDesignInspector(inspectorHost,{state,onChange:changed});
  let sequence=0;
- for(const kind of ["text","rectangle"]){const b=doc.createElement("button");b.type="button";b.className="daes-action";b.textContent="Add "+kind;b.onclick=()=>{if(state.snapshot().length>=100)return;let id;do{id="layer-"+(++sequence)}while(state.snapshot().some(o=>o.id===id));state.add({id,kind,label:kind==="text"?"New text":"Rectangle",x:50,y:50,width:200,height:100});state.select(id);inspector.refresh();changed()};toolbar.append(b)}
+ for(const kind of ["text","rectangle","ellipse"]){const b=doc.createElement("button");b.type="button";b.className="daes-action";b.textContent="Add "+kind;b.onclick=()=>{if(state.snapshot().length>=100)return;let id;do{id="layer-"+(++sequence)}while(state.snapshot().some(o=>o.id===id));state.add({id,kind,label:kind==="text"?"New text":kind==="ellipse"?"Ellipse":"Rectangle",x:50,y:50,width:200,height:100,fill:kind==="text"?"#182237":"#dce8ff"});state.select(id);inspector.refresh();changed()};toolbar.append(b)}
  return {snapshot:()=>state.snapshot(),destroy(){inspector.destroy();canvas.destroy();root.remove()}};
 }
