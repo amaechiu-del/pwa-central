@@ -191,18 +191,18 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "59f1d204bc8c566f2e39ac8efbdcd4284cc3c253",
+        "commit": "9e7e4348aaec79ff1ed4fd6a7bde1c1cb36de01a",
         "changedFiles": [
+          "src/daes-design-canvas.js",
           "src/daes-editor-workspace.js",
-          "src/daes-editor-workspace.css",
-          "docs/DAES_EDITOR_WORKSPACE.md"
+          "docs/DAES_POINTER_EDITING.md"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
-          "Dedicated browser acceptance and consumer integration pending"
+          "Dedicated pointer browser tests and consumer integration pending"
         ],
-        "nextAction": "Test composed workspace, add pointer dragging and scoped persistence"
+        "nextAction": "Test pointer cancellation and history, then add scoped persistence"
       }
     },
     {
