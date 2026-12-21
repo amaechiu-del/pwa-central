@@ -41,11 +41,14 @@ const scope=(job,leaseToken,extra={})=>({approved:true,jobId:job.jobId,leaseToke
 const executor=(p,transport,authorizeProviderJob=async(job,token)=>scope(job,token))=>createStudioProviderBuilderExecutor({loadDraftInputs:async()=>input(p),authorizeProviderJob,transport});
 test("stable durable-job replay key across instruction revisions and selected brief only",async()=>{
  const job={...plan.plan.jobs.find(j=>j.kind==="lesson"),executionAuthorized:true};
- const a=await createStudioProviderEnvelope({job,...input(plan)}),b=await createStudioProviderEnvelope({job,...input(plan),instructionVersion:"v2"});
+ const a=await createStudioProviderEnvelope({job,...input(plan)}),b=await createStudioProviderEnvelope({job,...input(plan),instructionVersion:"v2",approvedInstruction:"Use worked examples."});
  assert.equal(a.envelope.requestId,b.envelope.requestId);
  assert.equal(JSON.parse(a.envelope.job.brief).objectives[0],"Identify equivalent fractions");
  assert.ok(!a.envelope.job.brief.includes(plan.syllabus.sourceId));
  assert.notEqual(a.request.input.instructionVersion,b.request.input.instructionVersion);
+ assert.notEqual(a.envelope.job.brief,b.envelope.job.brief);
+ assert.equal(JSON.parse(b.envelope.job.brief).approvedInstruction,"Use worked examples.");
+ await assert.rejects(createStudioProviderEnvelope({job,...input(plan),approvedInstruction:"x".repeat(4001)}),/instruction revision/);
  await assert.rejects(createStudioProviderEnvelope({job,...input(aviation)}),/matching syllabus/);
 });
 sqlTest("existing builder tick processes lesson then questions/visual, stores only pending scoped drafts",async t=>{

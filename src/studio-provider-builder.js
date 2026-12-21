@@ -12,18 +12,19 @@ const exact=(v,keys)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).
 const hash=async v=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(v)))),b=>b.toString(16).padStart(2,"0")).join("");
 const bytes=v=>new TextEncoder().encode(JSON.stringify(v)).length;
 
-export async function createStudioProviderEnvelope({job,syllabus,instructionVersion,questionCount=25,reviewMode="optional"}={}){
+export async function createStudioProviderEnvelope({job,syllabus,instructionVersion,approvedInstruction=null,questionCount=25,reviewMode="optional"}={}){
  if(!supported.has(job?.kind)||job.executionAuthorized!==true||!["optional","single","independent"].includes(reviewMode))
   throw Error("Authorized scoped provider draft required");
  const request=createAcademyGenerationRequest({job,syllabus,instructionVersion,questionCount});
- if(!text(instructionVersion,128))throw Error("Invalid instruction revision");
+ if(!text(instructionVersion,128)||(approvedInstruction!==null&&!text(approvedInstruction,4000)))throw Error("Invalid instruction revision");
  const scope=request.input.academyScope,topic=request.input.topics[0],kind=supported.get(job.kind);
  const count=kind==="questions"?questionCount:1;
  if(!validId(scope.courseId)||!validId(topic.id)||!text(topic.title,250)||!Number.isSafeInteger(count)||count<1||count>50||
   !Array.isArray(topic.objectives)||topic.objectives.length>100||topic.objectives.some(o=>!text(o,2000)))throw Error("Provider draft limits exceeded");
  // Only the selected topic's educational data is passed; no source URLs,
  // raw source document, learner records, actor identity or credentials.
- const brief=JSON.stringify({subject:scope.subject,qualification:scope.qualification,topic:topic.title.trim(),objectives:topic.objectives});
+ const brief=JSON.stringify({subject:scope.subject,qualification:scope.qualification,topic:topic.title.trim(),objectives:topic.objectives,
+  instructionVersion,approvedInstruction:approvedInstruction?.trim()??null});
  if(!text(brief,12000))throw Error("Provider brief exceeds limit");
  // Stable replay key per durable job, independent of worker/lease/instruction
  // retry or provider selection. The exact request digest still binds content.
@@ -88,7 +89,7 @@ export function createStudioProviderBuilderExecutor({loadDraftInputs,authorizePr
    const checked=await inspect(response,envelope,context);
    const result={schemaVersion:1,requestId:request.requestId,studioRequestId:envelope.requestId,artifactId:job.artifactId,
     source:structuredClone(request.input.source),academyScope:structuredClone(request.input.academyScope),
-    instructionVersion:request.input.instructionVersion,engine:"configured-text-provider",provider:context.provider,model:context.model,
+    instructionVersion:request.input.instructionVersion,briefDigest:await hash(envelope.job.brief),engine:"configured-text-provider",provider:context.provider,model:context.model,
     requestDigest:checked.requestDigest,outputDigest:checked.outputDigest,result:checked.result,origin:"ai-generated-practice-draft",
     originalityVerified:false,officialSourceVerified:false,officialRequirements:null,officialExamMaterial:false,
     reviewMode:envelope.job.reviewMode,instructorReviewRequired:envelope.job.reviewMode!=="optional",
