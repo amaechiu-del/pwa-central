@@ -1,0 +1,2 @@
+# Local project recovery candidate
+Injected synchronous storage, scoped keys, validated layers, revision conflict detection and deletion. Host must authorize tenant/subject and explicitly choose storage suitable for non-sensitive drafts. Namespace is not a security boundary against same-origin scripts. Revision checks are not atomic across tabs. No automatic persistence, private records, R2 writes or server synchronization. UI, logout cleanup, cross-tab locking and browser acceptance pending.

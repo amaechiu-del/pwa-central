@@ -95,8 +95,14 @@
     {
       "id": "DGD-13",
       "title": "Persistent projects",
-      "status": "pending",
-      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+      "status": "partial-committed",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
+      "changedFiles": [
+        "src/dgd-project-recovery.js",
+        "test/dgd-project-recovery.test.js",
+        "docs/DGD_PROJECT_RECOVERY.md"
+      ],
+      "nextAction": "Integrate authorized host storage, cross-tab locking, recovery UI and logout cleanup"
     },
     {
       "id": "DGD-14",
