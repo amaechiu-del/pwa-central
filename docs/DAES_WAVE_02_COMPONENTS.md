@@ -1,0 +1,2 @@
+# DAES parallel component increment
+DAES-16: reusable theme tokens and explicit light/dark overrides. DAES-02: floating action component. DAES-03: native dialog-based action sheet with focus restoration; swipe gestures not implemented. DAES-05: bounded command search; host authorization and command palette rendering still required. Include daes-tokens.css with adaptive-shell.css. No new dependencies or resources. Browser acceptance and consumer adoption pending.

@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {searchCommands} from "../src/daes-command-search.js";
+test("search only enabled scoped commands",()=>{const c=[{id:"a",label:"Open course",enabled:true},{id:"b",label:"Open admin",enabled:false},{id:"c",label:"Find lesson",keywords:"course",enabled:true}];assert.deepEqual(searchCommands(c,"course").map(x=>x.id),["c","a"]);assert.deepEqual(searchCommands(c,"admin"),[]);assert.throws(()=>searchCommands([...c,c[0]]));});
