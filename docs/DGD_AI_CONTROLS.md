@@ -1,0 +1,2 @@
+# AI generation controls
+Optional trusted host generateDraft callback returns raw graphics JSON. Prompt bounded to 4000 characters, one in-flight request per workspace, strict admission and replacement confirmation. Controls hidden without callback. Host must connect authenticated Studio execution and map settled response raw field; no direct provider credentials or public endpoint. No automatic retry. Cancellation of an in-flight host request is not implemented; destroyed workspace ignores late output. Format is a hint, square canvas remains. Browser tests pending.
