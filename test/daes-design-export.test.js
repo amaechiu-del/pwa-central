@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {exportDesignSvg} from "../src/daes-design-export.js";import {loadDesignTemplate} from "../src/daes-design-templates.js";
+test("template exports escaped text without executable markup",()=>{const a=loadDesignTemplate("announcement");a[1].label="<script>alert(1)</script>";const svg=exportDesignSvg(a);assert.ok(svg.includes("&lt;script&gt;"));assert.ok(!svg.includes("<script>"));assert.notEqual(loadDesignTemplate("announcement")[1].label,a[1].label);assert.throws(()=>loadDesignTemplate("__proto__"))});

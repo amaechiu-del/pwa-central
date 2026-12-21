@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "consumer": "DomisLink AI Studio",
+  "sharedFoundation": "DAES",
+  "productionPreserved": true,
+  "newInfrastructureAuthorized": false,
+  "tasks": [
+    {
+      "id": "DGD-01",
+      "title": "AI editable design",
+      "status": "partial-committed",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-02",
+      "title": "Image generation",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-03",
+      "title": "Background editing",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-04",
+      "title": "Object editing",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-05",
+      "title": "Photo enhancement",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-06",
+      "title": "Typography and effects",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-07",
+      "title": "Marketing designs",
+      "status": "partial-committed",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-08",
+      "title": "Brand kits",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-09",
+      "title": "Business documents",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-10",
+      "title": "Product mockups",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-11",
+      "title": "Campaign automation",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-12",
+      "title": "Social variations",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-13",
+      "title": "Persistent projects",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-14",
+      "title": "Export formats",
+      "status": "partial-committed",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-15",
+      "title": "Animated graphics",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-16",
+      "title": "Video and voice",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-17",
+      "title": "Educational visuals",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-18",
+      "title": "Application GUI generation",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-19",
+      "title": "Tenant workspaces",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    },
+    {
+      "id": "DGD-20",
+      "title": "Hosted acceptance",
+      "status": "pending",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+    }
+  ]
+}
