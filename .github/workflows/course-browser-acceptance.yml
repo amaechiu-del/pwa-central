@@ -46,3 +46,6 @@ jobs:
       - name: Integrated academy package acceptance
         if: matrix.recoverable == '0'
         run: node scripts/browser-academy-pilot-acceptance.mjs
+      - name: Graphics Designer browser acceptance
+        if: matrix.recoverable == '0'
+        run: node scripts/browser-graphics-acceptance.mjs
