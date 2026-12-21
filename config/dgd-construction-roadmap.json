@@ -63,12 +63,10 @@
       "status": "partial-committed",
       "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
       "changedFiles": [
-        "src/dgd-raster-export.js",
-        "src/dgd-brand-kit.js",
-        "test/dgd-brand-kit.test.js",
-        "docs/DGD_RASTER_BRAND.md"
+        "src/dgd-creative-workspace.js",
+        "docs/DGD_EXPORT_CONTROLS.md"
       ],
-      "nextAction": "Wire controls and verify browser exports and brand application"
+      "nextAction": "Dedicated browser acceptance and consumer integration"
     },
     {
       "id": "DGD-09",
@@ -105,12 +103,10 @@
       "title": "Export formats",
       "status": "partial-committed",
       "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
-      "nextAction": "Wire controls and verify browser exports and brand application",
+      "nextAction": "Dedicated browser acceptance and consumer integration",
       "changedFiles": [
-        "src/dgd-raster-export.js",
-        "src/dgd-brand-kit.js",
-        "test/dgd-brand-kit.test.js",
-        "docs/DGD_RASTER_BRAND.md"
+        "src/dgd-creative-workspace.js",
+        "docs/DGD_EXPORT_CONTROLS.md"
       ]
     },
     {

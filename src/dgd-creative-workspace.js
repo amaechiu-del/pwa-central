@@ -1,3 +1,5 @@
+import {exportDesignRaster} from "./dgd-raster-export.js";
+import {applyBrandKit} from "./dgd-brand-kit.js";
 import {mountEditorWorkspace} from "./daes-editor-workspace.js";
 import {loadDesignTemplate,listDesignTemplates} from "./daes-design-templates.js";
 import {exportDesignSvg} from "./daes-design-export.js";
@@ -11,5 +13,10 @@ export function mountGraphicsDesigner(container,{initial=[],onChange=()=>{},conf
  function button(label,fn){const b=doc.createElement("button");b.type="button";b.className="daes-action";b.textContent=label;b.onclick=()=>{try{fn()}catch{status.textContent="Operation rejected. Check design data."}};bar.append(b)}
  button("Use template",()=>{if(replace(loadDesignTemplate(select.value)))status.textContent="Template loaded"});
  button("Export SVG",()=>{const svg=exportDesignSvg(editor.snapshot()),url=doc.defaultView.URL.createObjectURL(new doc.defaultView.Blob([svg],{type:"image/svg+xml"})),a=doc.createElement("a");a.href=url;a.download="domislink-design.svg";root.append(a);try{a.click();status.textContent="SVG export requested"}finally{a.remove();doc.defaultView.setTimeout(()=>doc.defaultView.URL.revokeObjectURL(url),1000)}});
- return {snapshot:()=>editor.snapshot(),applyAiDraft(raw){const draft=admitGraphicsDraft(raw);return replace(draft.layers)},destroy(){editor.destroy();root.remove()}};
+ const primary=doc.createElement("input"),ink=doc.createElement("input");primary.type=ink.type="color";primary.value="#172554";ink.value="#ffffff";primary.setAttribute("aria-label","Brand primary colour");ink.setAttribute("aria-label","Brand text colour");bar.append(primary,ink);
+ button("Apply brand colours",()=>{if(replace(applyBrandKit(editor.snapshot(),{name:"Custom brand",primary:primary.value,text:ink.value})))status.textContent="Brand colours applied"});
+ const resolution=doc.createElement("select");resolution.setAttribute("aria-label","Export resolution");for(const n of [512,1000,2048]){const opt=doc.createElement("option");opt.value=String(n);opt.textContent=n+" × "+n;resolution.append(opt)}resolution.value="1000";bar.append(resolution);
+ let exporting=false,destroyed=false;
+ for(const format of ["png","jpeg"]){const b=doc.createElement("button");b.type="button";b.className="daes-action";b.textContent="Export "+format.toUpperCase();b.onclick=async()=>{if(exporting||destroyed)return;exporting=true;b.disabled=true;try{const blob=await exportDesignRaster(editor.snapshot(),{document:doc,format,size:Number(resolution.value)});if(destroyed)return;const url=doc.defaultView.URL.createObjectURL(blob),a=doc.createElement("a");a.href=url;a.download="domislink-design."+format;root.append(a);try{a.click();status.textContent="Export requested"}finally{a.remove();doc.defaultView.setTimeout(()=>doc.defaultView.URL.revokeObjectURL(url),1000)}}catch{if(!destroyed)status.textContent="Raster export failed"}finally{exporting=false;b.disabled=false}};bar.append(b)}
+ return {snapshot:()=>editor.snapshot(),applyAiDraft(raw){const draft=admitGraphicsDraft(raw);return replace(draft.layers)},destroy(){destroyed=true;editor.destroy();root.remove()}};
 }
