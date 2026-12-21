@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {moveWidget} from "../src/daes-dashboard-order.js";import {createMatchingActivity} from "../src/daes-matching.js";
+test("widget moves preserve input and reject unknown IDs",()=>{const a=["a","b","c"];assert.deepEqual(moveWidget(a,"a",2),["b","c","a"]);assert.deepEqual(a,["a","b","c"]);assert.throws(()=>moveWidget(a,"x",0))});
+test("matching is one-to-one and practice only",()=>{const m=createMatchingActivity([{left:"a",right:"1"},{left:"b",right:"2"}]);m.match("a","1");m.match("b","1");assert.deepEqual(m.result(),{answered:1,total:2,correct:0,officialResult:false});m.reset();assert.equal(m.result().answered,0)});
