@@ -95,17 +95,16 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "5c68be27ff7e2edfffbefbd213e40098a458d64f",
+        "commit": "ec7f867e4fe722201762340a0f73e2a570601a13",
         "changedFiles": [
-          "src/daes-split-pane.js",
-          "test/daes-split-pane.test.js"
+          "src/daes-split-ui.js"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
           "Browser and consumer acceptance pending"
         ],
-        "nextAction": "Render accessible drag handles"
+        "nextAction": "Browser regression tests and consumer integration"
       }
     },
     {
@@ -144,16 +143,16 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "7e139418445c61a7d7bcae42a3d7dc9f0aa3ec6b",
+        "commit": "ec7f867e4fe722201762340a0f73e2a570601a13",
         "changedFiles": [
-          "src/daes-dashboard-order.js"
+          "src/daes-widget-panel.js"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
           "Browser and consumer acceptance pending"
         ],
-        "nextAction": "Render widgets and keyboard reorder controls"
+        "nextAction": "Browser regression tests and consumer integration"
       }
     },
     {
@@ -168,16 +167,16 @@
       "evidence": {
         "repository": "amaechiu-del/pwa-central",
         "branch": "feature/dpas-manifest-factory",
-        "commit": "7e139418445c61a7d7bcae42a3d7dc9f0aa3ec6b",
+        "commit": "ec7f867e4fe722201762340a0f73e2a570601a13",
         "changedFiles": [
-          "src/daes-matching.js"
+          "src/daes-matching-ui.js"
         ],
         "testResults": "pending",
         "ciRun": null,
         "blockers": [
           "Browser and consumer acceptance pending"
         ],
-        "nextAction": "Render touch and keyboard matching"
+        "nextAction": "Browser regression tests and consumer integration"
       }
     },
     {
