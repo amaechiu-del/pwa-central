@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {applyBrandKit} from "../src/dgd-brand-kit.js";import {loadDesignTemplate} from "../src/daes-design-templates.js";
+test("brand colours apply without mutating template",()=>{const a=loadDesignTemplate("announcement");const b=applyBrandKit(a,{name:"DomisLink",primary:"#123456",text:"#ffffff"});assert.equal(b[0].fill,"#123456");assert.notEqual(a[0].fill,b[0].fill);assert.throws(()=>applyBrandKit(a,{name:"x",primary:"url(x)",text:"#ffffff"}))});

@@ -60,8 +60,15 @@
     {
       "id": "DGD-08",
       "title": "Brand kits",
-      "status": "pending",
-      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release"
+      "status": "partial-committed",
+      "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
+      "changedFiles": [
+        "src/dgd-raster-export.js",
+        "src/dgd-brand-kit.js",
+        "test/dgd-brand-kit.test.js",
+        "docs/DGD_RASTER_BRAND.md"
+      ],
+      "nextAction": "Wire controls and verify browser exports and brand application"
     },
     {
       "id": "DGD-09",
@@ -98,10 +105,12 @@
       "title": "Export formats",
       "status": "partial-committed",
       "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
-      "nextAction": "Browser test creative workspace and integrate authorized Studio host",
+      "nextAction": "Wire controls and verify browser exports and brand application",
       "changedFiles": [
-        "src/dgd-creative-workspace.js",
-        "docs/DGD_CREATIVE_WORKSPACE.md"
+        "src/dgd-raster-export.js",
+        "src/dgd-brand-kit.js",
+        "test/dgd-brand-kit.test.js",
+        "docs/DGD_RASTER_BRAND.md"
       ]
     },
     {
