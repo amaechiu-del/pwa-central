@@ -111,3 +111,8 @@ artifact versions; this planning batch does not establish that runtime
 integration or enable any provider. Source monitoring, execution and
 publication gates remain disabled/unchanged; no official source, D1 or R2
 verification and no hosted deployment is implied.
+
+
+## Provider-builder construction — 2026-12-21
+
+The separate [Studio provider-builder integration](DEIS_STUDIO_PROVIDER_BUILDER.md) connects the existing durable queue to the scoped brief-to-draft contract. Actual queue/result/lease integration and mock provider fixtures passed locally, including the cross-repo Studio adapter and quota ledger for both academies. Registration, hosted identity/storage, live provider authorization, official sources, aggregate builders and publication remain pending; existing execution gates stay disabled.
