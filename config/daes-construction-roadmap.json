@@ -319,8 +319,24 @@
         "DAES-08",
         "DAES-16"
       ],
-      "status": "pending",
-      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence."
+      "status": "partial-committed",
+      "acceptance": "Functional tests, keyboard/touch accessibility, responsive browser checks; scoped authorization and offline checks where applicable; record exact commit and CI evidence.",
+      "evidence": {
+        "repository": "amaechiu-del/pwa-central",
+        "branch": "feature/dpas-manifest-factory",
+        "commit": "e7c4b0ca23e036ea184f196c9a2b9e3b7ab3dbe4",
+        "changedFiles": [
+          "src/daes-ai-design-contract.js",
+          "test/daes-ai-design-contract.test.js",
+          "docs/DOMISLINK_GRAPHICS_DESIGNER.md"
+        ],
+        "testResults": "pending",
+        "ciRun": null,
+        "blockers": [
+          "Studio provider integration and browser acceptance pending"
+        ],
+        "nextAction": "Verify existing Studio provider and asset contracts; wire authorized draft execution"
+      }
     },
     {
       "id": "DAES-19",
