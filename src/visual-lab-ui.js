@@ -33,6 +33,20 @@ function updateGraphic(){
  root.setAttribute("aria-pressed",String(pinned));
  root.addEventListener("click",toggle);
  root.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+ // Stable, keyboard-accessible hotspots for fraction bar segments.
+ if(descriptor.id==="equivalent-fractions"){
+   const segments=[...root.querySelectorAll("rect")].slice(1);
+   const counts=[values.denominator,values.denominator*values.scale];
+   segments.forEach((segment,i)=>{
+     const bar=i<counts[0]?0:1,part=bar===0?i:i-counts[0],den=counts[bar],num=values.numerator*(bar===0?1:values.scale);
+     const detail="Part "+(part+1)+" of "+den+": one "+den+"th of the whole; "+(part<num?"shaded":"unshaded")+".";
+     segment.setAttribute("tabindex","0");segment.setAttribute("role","button");segment.setAttribute("aria-label",detail);segment.style.cursor="pointer";
+     const reveal=e=>{e.stopPropagation();explanation.textContent=detail;};
+     segment.addEventListener("pointerenter",reveal);segment.addEventListener("focus",reveal);
+     segment.addEventListener("click",e=>{pinned=true;reveal(e)});
+     segment.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pinned=true;reveal(e)}});
+   });
+ }
  graphic.replaceChildren(root);
  if(pinned)explanation.textContent=summary();
 }
