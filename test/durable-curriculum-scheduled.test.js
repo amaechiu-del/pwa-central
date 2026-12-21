@@ -123,3 +123,12 @@ test("strict persisted conflict blocks novel inserts atomically and exact replay
  await assert.rejects(queue.enqueue(p([{...job,kind:"course"},{...job,jobId:"two"}]),{verifyExisting:true}),/conflict/);
  assert.equal(f.rows().length,1);
 });
+
+test("one database resolver call per enabled invocation binds monitor and queue together",async t=>{
+ const f=fixture(t);let resolutions=0;
+ const fn=createDurableCurriculumScheduledHandler({loadPolicy:async()=>policy,loadRegistry:async()=>[],
+  resolveDatabase:()=>{resolutions++;if(resolutions>1)throw Error("resolver called twice");return f.db1;},
+  loadScope:async()=>{throw Error("unexpected scope");},loadRevisions:async()=>[instruction],authorizeInstruction:async()=>true,clock:()=>T0});
+ const r=await fn({scheduledTime:T0},{DEIS_SNAPSHOTS:{get(){throw Error("unexpected");},put(){throw Error("unexpected");}}},{waitUntil(){}});
+ assert.equal(r.status,"no-verified-sources");assert.equal(resolutions,1);assert.equal(f.rows().length,2);
+});

@@ -7,13 +7,20 @@ import {createApprovedInstructionCheck} from "./instruction-updater.js";
 // No new Worker, Cron trigger, secrets, or automatic publication.
 export function createDurableCurriculumScheduledHandler({loadPolicy,loadRegistry,resolveDatabase,loadScope,loadRevisions,authorizeInstruction,normalize,documentOptions={},fetcher=globalThis.fetch,clock=Date.now}={}){
  if([loadPolicy,loadRegistry,resolveDatabase,loadScope,loadRevisions,authorizeInstruction].some(fn=>typeof fn!=="function"))throw Error("Trusted scheduler configuration required");
- return createCurriculumScheduledHandler({
+ // Bind once per invocation, even if the trusted host resolver is dynamic.
+ // Disabled events still never resolve infrastructure.
+ return (controller,env,ctx)=>{
+ let resolved;
+ const database=()=>resolved??=Promise.resolve().then(()=>resolveDatabase(env));
+ const handler=createCurriculumScheduledHandler({
   loadPolicy,loadRegistry,fetcher,
-  createLease:async env=>createCurriculumMonitorLease(await resolveDatabase(env),{clock}),
+  createLease:async env=>createCurriculumMonitorLease(await database(),{clock}),
   createRevisionProcessor:async({env,store})=>createCurriculumRevisionProcessor({
-   store,queue:createRegenerationQueue(await resolveDatabase(env)),loadScope:source=>loadScope({env,source}),normalize,documentOptions}),
+   store,queue:createRegenerationQueue(await database()),loadScope:source=>loadScope({env,source}),normalize,documentOptions}),
   createInstructionCheck:async({env})=>createApprovedInstructionCheck({
-   queue:createRegenerationQueue(await resolveDatabase(env)),loadRevisions:({now})=>loadRevisions({env,now}),
+   queue:createRegenerationQueue(await database()),loadRevisions:({now})=>loadRevisions({env,now}),
    authorize:revision=>authorizeInstruction({env,revision})})
  });
+ return handler(controller,env,ctx);
+ };
 }
