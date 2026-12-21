@@ -1,0 +1,2 @@
+# Rendered interaction candidates
+DAES-04: pointer and keyboard split workspace. DAES-06: widget reorder buttons preserve mounted content. DAES-07: accessible select-based matching with immediate practice feedback. Drag/drop widgets and matching, responsive split collapse, browser acceptance and consumer integration remain pending. Host supplies authorized content. No new resources or production changes.
