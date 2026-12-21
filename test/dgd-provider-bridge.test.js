@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {requestGraphicsDraft} from "../src/dgd-provider-bridge.js";
+const base={prompt:"Poster",requestId:"r1",tenantId:"t1",actorId:"u1"};
+const executeAuthorized=async s=>({...s,authorized:true,settled:true,additionalSpend:0,automaticRetry:false,raw:JSON.stringify({schemaVersion:1,title:"Poster",layers:[{id:"a",kind:"text",label:"Hello",x:0,y:0,width:100,height:100}]})});
+test("admit scoped settled graphics draft",async()=>{assert.equal((await requestGraphicsDraft({...base,executeAuthorized})).publicationAllowed,false);await assert.rejects(requestGraphicsDraft({...base,executeAuthorized:async s=>({...await executeAuthorized(s),tenantId:"other"})}));await assert.rejects(requestGraphicsDraft({...base,executeAuthorized:async s=>({...await executeAuthorized(s),additionalSpend:1})}));await assert.rejects(requestGraphicsDraft(base))});

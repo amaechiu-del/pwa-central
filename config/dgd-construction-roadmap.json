@@ -10,10 +10,11 @@
       "title": "AI editable design",
       "status": "partial-committed",
       "acceptance": "Verify implementation, security, tenant scope where applicable, browser behavior and consumer integration before release",
-      "nextAction": "Browser test creative workspace and integrate authorized Studio host",
+      "nextAction": "Implement Studio-side graphics capability with existing atomic quota and settlement; verify browser acceptance",
       "changedFiles": [
-        "src/dgd-creative-workspace.js",
-        "docs/DGD_CREATIVE_WORKSPACE.md"
+        "src/dgd-provider-bridge.js",
+        "test/dgd-provider-bridge.test.js",
+        "docs/DGD_PROVIDER_BRIDGE.md"
       ]
     },
     {
