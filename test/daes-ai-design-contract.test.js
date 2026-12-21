@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {admitGraphicsDraft,createGraphicsBrief} from "../src/daes-ai-design-contract.js";
+const draft={schemaVersion:1,title:"Poster",layers:[{id:"a",kind:"text",label:"Hello",x:10,y:10,width:200,height:100,fill:"#123456"}]};
+test("accept editable draft only",()=>{const v=admitGraphicsDraft(JSON.stringify(draft));assert.equal(v.publicationAllowed,false);assert.equal(v.layers.length,1);assert.throws(()=>admitGraphicsDraft(JSON.stringify({...draft,publicationAllowed:true})));assert.throws(()=>admitGraphicsDraft(JSON.stringify({...draft,layers:[{...draft.layers[0],onclick:"evil"}]})));assert.throws(()=>createGraphicsBrief({prompt:""}))});
